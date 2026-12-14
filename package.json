@@ -33,9 +33,9 @@
     "docs:flow": "node scripts/generate_architecture_tour.js",
     "tour:generate-arch": "node scripts/generate_architecture_tour.js",
     "tour:convert-patterns": "node scripts/convert_tours_to_pattern.js",
-    "docs:typedoc": "typedoc",
-    "docs:dev": "npm run docs:sync-spec && typedoc && vitepress dev docs",
-    "docs:build": "npm run docs:sync-spec && typedoc && vitepress build docs",
+    "docs:typedoc": "node scripts/patch-typedoc-minimatch.js && typedoc",
+    "docs:dev": "npm run docs:sync-spec && npm run docs:typedoc && vitepress dev docs",
+    "docs:build": "npm run docs:sync-spec && npm run docs:typedoc && vitepress build docs",
     "docs:preview": "vitepress preview docs",
     "test": "vitest src",
     "test:coverage": "vitest run --coverage",
@@ -157,8 +157,9 @@
     "tar": "^8.1.4",
     "glob": "^14.0.8",
     "minimatch": "^11.0.10",
+    "css-what": "^8.1.0",
     "typedoc": {
-      "minimatch": "^10.2.5"
+      "minimatch": "^11.0.10"
     },
     "@opentelemetry/core": "$@opentelemetry/core",
     "jwks-rsa": {
