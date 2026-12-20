@@ -24,43 +24,7 @@ The GitHub Actions workflow (`.github/workflows/ci.yml`) enforces automated qual
 
 ---
 
-## 2. Scheduled Maintenance Workflows
-
-### Daily Inactivity Scan (`check-inactive-users.yml`)
-Triggered daily at 00:00 UTC from GitHub Actions to prune dormant accounts and manage group ownership succession.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant GitHub as GitHub Actions Scheduler
-    participant API as Backend API (/api/cron/*)
-    participant DB as Cloud Firestore
-
-    GitHub->>API: POST /api/cron/check-inactive-users (Bearer CRON_SECRET)
-    API->>API: Validate Authorization Secret
-    API->>DB: Scan Member Interaction Timestamps (lastActiveAt)
-    alt Inactive Member (>= 3 days)
-        API->>DB: Evict from Group Roster
-    else Inactive Owner
-        API->>DB: Transfer Ownership to Longest-Tenured Member
-    end
-    API-->>GitHub: 200 OK (Execution Summary)
-```
-
-### Maintenance Scan Sequence Breakdown
-
-1. **Secure Scheduled Invocation**  
-   GitHub Actions issues an authorized HTTP POST with the `CRON_SECRET` bearer token.
-
-2. **Roster Timestamp Audit**  
-   The API scans member activity records against resolved inactivity thresholds.
-
-3. **Atomic State Updates & Audit Log**  
-   Executes roster evictions and ownership transfers in Firestore, returning an execution summary payload.
-
----
-
-## 3. Secret Management
+## 2. Secret Management
 
 The following variables are managed in GitHub repository settings (`Settings > Secrets and variables > Actions`):
 
@@ -73,8 +37,7 @@ The following variables are managed in GitHub repository settings (`Settings > S
 
 ---
 
-## 4. Related Documentation
+## 3. Related Documentation
 
 - [Testing Guide](./testing-guide.md)
 - [Maintenance & Scheduled Jobs](./maintenance-cron.md)
-- [Inactivity & Auto-Kick Engine](./inactivity-and-autokick.md)

@@ -95,5 +95,4 @@ Executes transactional capacity and membership checks before committing updates.
 ## 4. Related Documentation
 
 - [Small Group Dynamics (Max 5) & Peer Accountability](./ux-small-groups-and-peer-accountability.md)
-- [Inactivity & Auto-Kick Engine](./inactivity-and-autokick.md)
 - [Group Chat Architecture & Implementation](./groupchat-construction-guide.md)

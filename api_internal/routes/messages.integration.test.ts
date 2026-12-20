@@ -52,7 +52,6 @@ describe('Messages Route Integration', () => {
             members: [OWNER_ID, MEMBER_ID],
             membersCount: 2,
             timeZone: 'UTC',
-            lastInactivityCheckedAt: now
         });
     });
 

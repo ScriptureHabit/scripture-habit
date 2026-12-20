@@ -27,7 +27,6 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)('ProfileService Integratio
                 lastNoteByNickname: 'OldName',
                 lastMessageByUid: UID,
                 lastMessageByNickname: 'OldName',
-                lastInactivityCheckedAt: admin.firestore.Timestamp.now()
             });
             await db.collection('groups').doc(gid).collection('members').doc(UID).set({
                 nickname: 'OldName',

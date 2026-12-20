@@ -2,7 +2,6 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { TimeCapsuleModal } from '../time-capsule-modal';
 import { TimeCapsuleUnlockModal } from '../time-capsule-unlock-modal';
-import { TimeCapsuleCard } from '../../dashboard/components/time-capsule-card';
 import { useTimeCapsuleStore } from '../../../store/use-time-capsule-store';
 import { UserData } from '../../../types/user';
 import { TimeCapsule } from '../../../types/time-capsule';
@@ -18,7 +17,6 @@ vi.mock('../../../hooks/use-language', () => ({
       if (key === 'timeCapsule.createdOn') return `作成日: ${replacements?.date} (当時: ${replacements?.days}日目 / Lv.${replacements?.level})`;
       if (key === 'timeCapsule.cardNoLetterTitle') return `Day ${replacements?.days}への手紙がまだありません`;
       if (key === 'timeCapsule.cardSealedTitle') return `Day ${replacements?.days}のタイムカプセル封印中`;
-      if (key === 'timeCapsule.cardSosTitle') return 'サボりそうなあなたへ：過去の自分からの言葉';
       if (key === 'timeCapsule.socialProofCount') return `今まで${replacements?.count}名の仲間がDay ${replacements?.days}を達成しました！`;
       if (key === 'timeCapsule.socialProofChallengers') return `世界中の仲間がDay ${replacements?.days}を目指して挑戦中！`;
       return key;
@@ -212,33 +210,4 @@ describe('Time Capsule Comprehensive Scenario & Edge Case Testing', () => {
     });
   });
 
-  describe('4. Crisis SOS Warning vs Normal Progress Switching', () => {
-    it('seamlessly switches between SOS warning and normal progress cards based on hours remaining', () => {
-      // 1. Normal state: 48h remaining (No warning banner)
-      mockUseTimeCapsuleHook.mockReturnValue({
-        sealedCapsule: { id: 'capsule_10', targetDays: 10, isUnlocked: false },
-        nextTargetDays: 10,
-        activeSosMessage: 'Keep going!'
-      });
-
-      const { rerender } = render(<TimeCapsuleCard userData={mockUserData} warnings={[]} />);
-      expect(screen.getByTestId('time-capsule-sealed-card')).toBeTruthy();
-      expect(screen.queryByTestId('time-capsule-sos-card')).toBeNull();
-
-      // 2. Crisis state: Warning present (<24h remaining)
-      rerender(
-        <TimeCapsuleCard
-          userData={mockUserData}
-          warnings={[{ name: 'MyGroup', hoursRemaining: 8 }]}
-        />
-      );
-      expect(screen.getByTestId('time-capsule-sos-card')).toBeTruthy();
-      expect(screen.getByText('"Keep going!"')).toBeTruthy();
-
-      // 3. Recovery: User posted note, warning cleared
-      rerender(<TimeCapsuleCard userData={mockUserData} warnings={[]} />);
-      expect(screen.getByTestId('time-capsule-sealed-card')).toBeTruthy();
-      expect(screen.queryByTestId('time-capsule-sos-card')).toBeNull();
-    });
-  });
 });

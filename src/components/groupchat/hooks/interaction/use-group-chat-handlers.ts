@@ -4,7 +4,6 @@ import { ReactionPreview } from '../../../../../types/firestore';
 import { ReactionItem } from '../../../../store/use-modal-store';
 import { useChatStore } from '../../../../store/use-chat-store';
 import { useModalStore } from '../../../../store/use-modal-store';
-import { safeStorage } from '../../../../utils/storage';
 
 interface UseGroupChatHandlersParams {
   groupData: GroupData | null;
@@ -18,7 +17,7 @@ export const useGroupChatHandlers = ({
   membersMap,
 }: UseGroupChatHandlersParams) => {
   const { 
-    setShowInactivityPolicyBanner, setShowMobileMenu 
+    setShowMobileMenu
   } = useChatStore();
   const { setActiveModal, setReactionsToShow } = useModalStore();
   const contextMenuRef = useRef<HTMLDivElement>(null);
@@ -47,16 +46,10 @@ export const useGroupChatHandlers = ({
     setActiveModal('reactions');
   }, [membersMap, setActiveModal, setReactionsToShow]);
 
-  const handleDismissInactivityBanner = useCallback(() => {
-    setShowInactivityPolicyBanner(false);
-    safeStorage.set('hasDismissedInactivityPolicy', 'true');
-  }, [setShowInactivityPolicyBanner]);
-
   return {
     contextMenuRef,
     handleShowMembers,
     handleShowReactions,
-    handleDismissInactivityBanner,
   };
 };
 

@@ -1,4 +1,4 @@
-// Lightweight fallback translations for landing page and critical initial UI
+﻿// Lightweight fallback translations for landing page and critical initial UI
 // (~3.5 KB) so initial render is instantaneous without waiting for full locale files (~57 KB)
 export const initialEnTranslations = {
     "common": {

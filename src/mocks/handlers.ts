@@ -1,7 +1,5 @@
 import { http, HttpResponse } from 'msw';
 import type {
-  UpdateKickThresholdRequest,
-  UpdateKickThresholdResponse,
   GroupListItem,
   JoinGroupRequest,
   TranslateRequest,
@@ -11,9 +9,6 @@ import type {
 } from '../../api_internal/lib/schemas.js';
 
 export const handlers = [
-  http.post<never, UpdateKickThresholdRequest, UpdateKickThresholdResponse>('/api/groups/update-kick-threshold', async () => {
-    return HttpResponse.json({ success: true, cleanedUpGroups: [] });
-  }),
   http.get<never, never, GroupListItem[]>('/api/groups', () => {
     return HttpResponse.json([
       { id: 'group-1', name: 'Group 1', isPublic: true, members: ['test-user'] },

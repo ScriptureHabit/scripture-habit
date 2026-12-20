@@ -1,4 +1,4 @@
-export default {
+﻿export default {
     "milestone": {
         "title": "達成 {days} 天！",
         "label": "研讀記錄",
@@ -52,8 +52,6 @@ export default {
         "writeLetterBtn": "撰寫信件",
         "cardSealedTitle": "第 {days} 天時光膠囊封存中",
         "cardSealedDesc": "目前第 {current} 天 / 還有 {remaining} 天解鎖",
-        "cardSosTitle": "來自過去自己的一句話",
-        "postNowBtn": "立即發布筆記",
         "cardSealedBadgeRemaining": "還剩 {remaining} 天",
         "cardSealedBadgeOpeningSoon": "即將開封！",
         "toMyselfTitle": "致第 {days} 天的自己"
@@ -264,7 +262,6 @@ export default {
             "enable": "啟用通知轉到",
             "later": "稍後再說"
         },
-        "inactivityWarning": "⚠️ {name}：未確認學習活動。若不發佈筆記，將在 {hours} 小時內自動退出！",
         "studied": "已學習",
         "notStudied": "未學習",
         "kickLimit": "退出期限"
@@ -488,9 +485,7 @@ export default {
         "activeDaysAgo": "{days} 天前活躍",
         "activeMonthsAgo": "{months} 個月前活躍",
         "noActivity": "無近期活躍",
-        "inactivityPolicyBanner": "⚠️ 如果您在 {days} 天內未在此群組發布筆記或訊息，您將被自動移除。",
         "placeholderShare": "分享您今天學到的內容吧！",
-        "placeholderInactivity": "⚠️ 閒置 {days} 天將導致自動移除。",
         "placeholderEncourage": "與群組分享您的想法。",
         "welcomeGuideButton": "明白了！",
         "unityAnnouncement": "☀️ **正是高級國度的光輝！** ☀️\n\n**所有成員都分享了他們的學習！**",
@@ -533,15 +528,7 @@ export default {
         "cheerConfirmMessage": "您要向 {nickname} 發送鼓勵嗎？",
         "cheerConfirmButton": "發送鼓勵",
         "cheerSent": "鼓勵已發送！",
-        "autoKickConfirmTitle": "確認您的目標",
-        "autoKickSuccess": "習慣節奏設定成功！讓我們一起建立這個習慣。",
-        "autoKickInitTitle": "設定你的目標！",
-        "autoKickInitDesc": "Scripture Habit 設有「自動退出規則」以防止半途而廢。\n在下方設定您的個人目標。（若不確定，建議先從每 7 天發布一次開始。）",
-        "autoKickSelectedSubtext": "至少每 {days} 天進行一次經文學習",
         "next": "下一步",
-        "habitPaceProfileTitle": "{nickname}的目標",
-        "habitPaceLetsTryTogether": "一起加油吧！",
-        "habitPaceProfileDesc": "每 {days} 天發布一次筆記以保持活躍。",
         "aiGroupDefaultGroupName": "Scripture Habit AI",
         "aiGroupDefaultGroupDesc": "與 Scripture Habit AI 一對一研讀經文的專屬群組",
         "aiGroupWelcomeMessage": "歡迎來到 Scripture Habit AI 群組！每天一起研讀經文並分享心得吧。為你加油！📖✨\n※Scripture Habit AI 每天會發布筆記，但現階段無法直接回覆 {nickname}，敬請諒解。",
@@ -783,8 +770,6 @@ export default {
         "note_posted_title": "📖 聖典學習",
         "note_posted_body": "{nickname} 發布了筆記！✨",
         "kick_title": "活动更新",
-        "kick_body": "⚠️ 由於不活躍，您已被從 '{groupName}' 中移除。隨時歡迎您回歸！💪",
-        "members_removed": "👋 **{count} 位成員**因不活躍而被移除。",
         "member_leave_message": "👋 **{nickname}**离开了小组。",
         "member_kick_message": "🚫 **{nickname}**被踢出了小組。",
         "group_created_welcome": "🎨 **{nickname}** 創建了小組！歡迎！",
@@ -828,9 +813,6 @@ export default {
         "page3Step2": "2. 分享您學到的內容（啟發）",
         "page3Step3": "3. 每週 AI 報告（反思）",
         "page3ContentSuffix": " 我們支持 {username} 養成更好的經文研讀習慣。",
-        "page3RuleTitle": "為了養成習慣",
-        "page3RuleContent1": "為了建立習慣，我們有一個約定：<strong style='color: #E53E3E;'>每 3〜7 天至少分享一次您的學習心得。</strong>",
-        "page3RuleContent2": "若 3〜7 天未發文，您將會自動休息（退出），但您也可以隨時重新加入同一個群組。",
         "page4Title": "教義和聖約 50:22",
         "page4Quote": "「因此，那宣講的和接受的，彼此了解，雙方都被啟發，並一起快樂。」 - 耶穌基督",
         "page4Content": "如果您能像這段經文所說的那樣通過這個應用程式感受到快樂，我會非常高興。這是開發者的喜悅。",

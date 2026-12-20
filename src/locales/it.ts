@@ -1,4 +1,4 @@
-export default {
+﻿export default {
     "milestone": {
         "title": "{days} Giorni Completati!",
         "label": "Registro di Studio",
@@ -52,8 +52,6 @@ export default {
         "writeLetterBtn": "Scrivi Lettera",
         "cardSealedTitle": "La Capsula del Tempo per il Giorno {days} è Sigillata",
         "cardSealedDesc": "Attualmente Giorno {current} / Si sblocca tra {remaining} giorni",
-        "cardSosTitle": "Parole dal Tuo Io Passato",
-        "postNowBtn": "Pubblica Nota Ora",
         "cardSealedBadgeRemaining": "Mancano {remaining} giorni",
         "cardSealedBadgeOpeningSoon": "Apertura imminente!",
         "toMyselfTitle": "A me stesso al Giorno {days}"
@@ -264,7 +262,6 @@ export default {
             "enable": "Attiva Notifiche",
             "later": "Forse Più Tardi"
         },
-        "inactivityWarning": "⚠️ {name}: Nessuna attività confermata. Verrai rimosso/a automaticamente tra {hours} ora/e se non pubblichi una nota!",
         "studied": "Studiato",
         "notStudied": "Non Studiato",
         "kickLimit": "Limite Uscita"
@@ -488,9 +485,7 @@ export default {
         "activeDaysAgo": "Attivo/a {days} giorni fa",
         "activeMonthsAgo": "Attivo/a > {months} mesi fa",
         "noActivity": "Nessuna attività recente",
-        "inactivityPolicyBanner": "⚠️ Se non pubblichi una nota in questo gruppo per {days} giorni, verrai rimosso/a automaticamente.",
         "placeholderShare": "Condividiamo ciò che hai imparato oggi!",
-        "placeholderInactivity": "⚠️ L'inattività per {days} giorni comporta la rimozione automatica.",
         "placeholderEncourage": "Condividi i tuoi pensieri con il gruppo.",
         "welcomeGuideButton": "Ho capito!",
         "unityAnnouncement": "☀️ **Proprio la Gloria del Regno Celeste!** ☀️\n\n**Tutti i membri hanno condiviso ciò che hanno imparato!**",
@@ -533,15 +528,7 @@ export default {
         "cheerConfirmMessage": "Vuoi inviare un messaggio di incoraggiamento a {nickname}?",
         "cheerConfirmButton": "Invia Incoraggiamento",
         "cheerSent": "Incoraggiamento inviato!",
-        "autoKickConfirmTitle": "Conferma il Tuo Obiettivo",
-        "autoKickSuccess": "Ritmo impostato! Costruiamo questa abitudine insieme.",
-        "autoKickInitTitle": "Imposta il Tuo Obiettivo!",
-        "autoKickInitDesc": "Scripture Habit ha una 'regola di abbandono automatico' per evitare di mollare.\nScegli il tuo obiettivo personale sottostante. (Se non sei sicuro/a, ti consigliamo di iniziare con una volta ogni 7 giorni.)",
-        "autoKickSelectedSubtext": "Studia le scritture almeno una volta ogni {days} giorni",
         "next": "Avanti",
-        "habitPaceProfileTitle": "Obiettivo di {nickname}",
-        "habitPaceLetsTryTogether": "Facciamolo insieme!",
-        "habitPaceProfileDesc": "Pubblica una volta ogni {days} giorni per rimanere attivo/a.",
         "aiGroupDefaultGroupName": "IA di Scripture Habit",
         "aiGroupDefaultGroupDesc": "Gruppo di studio 1-a-1 con l'IA di Scripture Habit",
         "aiGroupWelcomeMessage": "Benvenuto/a nel Gruppo IA di Scripture Habit! Studiamo le Scritture e condividiamo riflessioni ogni giorno. Tifo per te! 📖✨\n*Nota: L'IA pubblica note giornaliere, ma le risposte dirette a {nickname} non sono supportate in questa fase.",
@@ -783,8 +770,6 @@ export default {
         "note_posted_title": "📖 Studio delle Scritture",
         "note_posted_body": "{nickname} ha pubblicato una nota! ✨",
         "kick_title": "Aggiornamento Attività",
-        "kick_body": "⚠️ Sei stato/a rimosso/a da '{groupName}' per inattività. Saremo felici di riaverti con noi appena vorrai! 💪",
-        "members_removed": "👋 **{count} membro/i** rimosso/i per inattività.",
         "member_leave_message": "👋 **{nickname}** ha lasciato il gruppo.",
         "member_kick_message": "🚫 **{nickname}** è stato/a rimosso/a dal gruppo.",
         "group_created_welcome": "🎨 **{nickname}** ha creato il gruppo! Benvenuti!",
@@ -828,9 +813,6 @@ export default {
         "page3Step2": "2. Condividi ciò che hai compreso (Edificazione)",
         "page3Step3": "3. Report settimanali dell'IA (Revisione)",
         "page3ContentSuffix": " sosteniamo la costante abitudine di studio di {username}.",
-        "page3RuleTitle": "Per Creare l'Abitudine",
-        "page3RuleContent1": "Per consolidare l'abitudine, c'è un impegno a <strong style='color: #E53E3E;'>condividere le tue riflessioni almeno una volta ogni 3〜7 giorni.</strong>",
-        "page3RuleContent2": "Se non ci sono post per 3〜7 giorni, prenderai automaticamente una pausa (uscita), ma potrai rientrare nello stesso gruppo in qualsiasi momento.",
         "page4Title": "Dottrina e Alleanze 50:22",
         "page4Quote": "«Pertanto colui che predica e colui che riceve si comprendono l’un l’altro, ed entrambi sono edificati e si rallegrano insieme.» - Gesù Cristo",
         "page4Content": "Sarei felicissimo se potessi provare la gioia descritta in questa Scrittura attraverso l'app. È la più grande soddisfazione per uno sviluppatore.",

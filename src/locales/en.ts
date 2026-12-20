@@ -1,4 +1,4 @@
-export default {
+﻿export default {
     "milestone": {
         "title": "{days} Days Completed!",
         "label": "Study Record",
@@ -52,8 +52,6 @@ export default {
         "writeLetterBtn": "Write Letter",
         "cardSealedTitle": "Time Capsule for Day {days} is Sealed",
         "cardSealedDesc": "Currently Day {current} / Unlocks in {remaining} days",
-        "cardSosTitle": "Words from Your Past Self",
-        "postNowBtn": "Post Note Now",
         "cardSealedBadgeRemaining": "{remaining} days left",
         "cardSealedBadgeOpeningSoon": "Opening Soon!",
         "toMyselfTitle": "To myself on Day {days}"
@@ -264,7 +262,6 @@ export default {
             "enable": "Enable Notifications",
             "later": "Maybe Later"
         },
-        "inactivityWarning": "⚠️ {name}: No activity confirmed. You will be automatically removed in {hours} hour(s) if you do not post a note!",
         "studied": "Studied",
         "notStudied": "Not Studied",
         "kickLimit": "Exit Limit"
@@ -488,9 +485,7 @@ export default {
         "activeDaysAgo": "Active {days} days ago",
         "activeMonthsAgo": "Active > {months} months ago",
         "noActivity": "No recent activity",
-        "inactivityPolicyBanner": "⚠️ If you don't post a note in this group for {days} days, you will be automatically removed.",
         "placeholderShare": "Let's share what you learned today!",
-        "placeholderInactivity": "⚠️ Inactivity for {days} days leads to auto-removal.",
         "placeholderEncourage": "Share your thoughts with the group.",
         "welcomeGuideButton": "Got it!",
         "unityAnnouncement": "☀️ **Exactly the Glory of the Celestial Kingdom!** ☀️\n\n**Every member has shared their learning!**",
@@ -533,15 +528,7 @@ export default {
         "cheerConfirmMessage": "Would you like to send a cheer to {nickname}?",
         "cheerConfirmButton": "Send Cheer",
         "cheerSent": "Cheer sent!",
-        "autoKickConfirmTitle": "Confirm Your Goal",
-        "autoKickSuccess": "Habit pace set! Let's build this habit together.",
-        "autoKickInitTitle": "Set Your Goal!",
-        "autoKickInitDesc": "Scripture Habit has an 'auto-leave rule' to help prevent quitting.\nChoose your personal goal below. (If you're not sure, we recommend starting with once every 7 days.)",
-        "autoKickSelectedSubtext": "Study scripture at least once every {days} days",
         "next": "Next",
-        "habitPaceProfileTitle": "{nickname}'s Goal",
-        "habitPaceLetsTryTogether": "Let's do this together!",
-        "habitPaceProfileDesc": "Post once every {days} days to stay active.",
         "aiGroupDefaultGroupName": "Scripture Habit AI",
         "aiGroupDefaultGroupDesc": "1-on-1 Scripture Study Group with Scripture Habit AI",
         "aiGroupWelcomeMessage": "Welcome to the Scripture Habit AI Group! Let's study scriptures and share insights together every day. Rooting for you! 📖✨\n*Note: AI posts daily notes, but direct replies to {nickname} are not supported at this stage.",
@@ -783,8 +770,6 @@ export default {
         "note_posted_title": "📖 Scripture Study",
         "note_posted_body": "{nickname} posted a note! ✨",
         "kick_title": "Activity Update",
-        "kick_body": "⚠️ You've been removed from '{groupName}' due to inactivity. We'd love to have you back whenever you're ready! 💪",
-        "members_removed": "👋 **{count} member(s)** were removed due to inactivity.",
         "member_leave_message": "👋 **{nickname}** left the group.",
         "member_kick_message": "🚫 **{nickname}** was removed from the group.",
         "group_created_welcome": "🎨 **{nickname}** created the group! Welcome!",
@@ -828,9 +813,6 @@ export default {
         "page3Step2": "2. Share what you learned (Edification)",
         "page3Step3": "3. Weekly AI reports (Reflection)",
         "page3ContentSuffix": " we support {username}'s better habit of scripture study.",
-        "page3RuleTitle": "For Building Habits",
-        "page3RuleContent1": "To build a habit, there is a promise to <strong style='color: #E53E3E;'>share your learning at least once every 3〜7 days.</strong>",
-        "page3RuleContent2": "If there is no post for 3〜7 days, you will automatically take a break (exit), but you can always rejoin the same group again.",
         "page4Title": "Doctrine and Covenants 50:22",
         "page4Quote": "\"Wherefore, he that preacheth and he that receiveth, understand one another, and both are edified and rejoice together.\" - Jesus Christ",
         "page4Content": "If you can feel joy through this app as this scripture says, I would be very happy. It is a developer's delight.",

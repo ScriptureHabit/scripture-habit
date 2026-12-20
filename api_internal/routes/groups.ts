@@ -3,7 +3,7 @@ import express, { Request, Response } from 'express';
 import { admin, db } from '../lib/firebase-admin.js';
 import { verifyAppCheck, authenticate, requireEmailVerified, inviteLimiter, AuthenticatedRequest } from '../lib/middleware.js';
 import { runPhasedTransaction } from '../lib/phased-transaction.js';
-import { joinGroupSchema, rejoinGroupSchema, updateKickThresholdSchema, leaveGroupSchema, deleteGroupSchema, updateReadStatusSchema, announceUnitySchema, updateGroupSchema, regenerateInviteCodeSchema, kickMemberSchema, createGroupSchema, createAiGroupSchema } from '../lib/schemas.js';
+import { joinGroupSchema, rejoinGroupSchema, leaveGroupSchema, deleteGroupSchema, updateReadStatusSchema, announceUnitySchema, updateGroupSchema, regenerateInviteCodeSchema, kickMemberSchema, createGroupSchema, createAiGroupSchema } from '../lib/schemas.js';
 import { GroupDocument, UserDocument, MemberPreview as PreviewItem, GroupMemberDocument } from '../../types/firestore.js';
 import { MAX_GROUPS_PER_USER } from '../lib/constants.js';
 import { removeMemberFromGroup } from '../lib/membership-utils.js';
@@ -67,9 +67,7 @@ router.post('/create-group', authenticate, requireEmailVerified, verifyAppCheck,
                 ownerUserId: uid,
                 members: [uid],
                 memberJoinedAt: { [uid]: now },
-                memberKickThresholds: { [uid]: userData.kickThreshold || 3 },
                 timeZone: timeZone || 'Asia/Tokyo',
-                lastInactivityCheckedAt: now,
                 lastMessageAt: now,
                 lastMessageByNickname: userNick,
                 lastMessageByUid: uid
@@ -82,7 +80,6 @@ router.post('/create-group', authenticate, requireEmailVerified, verifyAppCheck,
                 joinedAt: now,
                 lastActiveAt: now,
                 lastReadAt: now,
-                kickThreshold: userData.kickThreshold || 3,
                 readMessageCount: 0
             };
 
@@ -220,13 +217,11 @@ router.post('/create-ai-group', authenticate, requireEmailVerified, verifyAppChe
                 ownerUserId: uid,
                 members: [uid, 'ai-partner-bot'],
                 memberJoinedAt: { [uid]: now, 'ai-partner-bot': now },
-                memberKickThresholds: { [uid]: userData.kickThreshold || 7, 'ai-partner-bot': 999 },
                 timeZone: groupTz,
                 dailyActivity: {
                     date: todayStr,
                     activeMembers
                 },
-                lastInactivityCheckedAt: now,
                 lastMessageAt: now,
                 lastMessageByNickname: botNickname,
                 lastMessageByUid: 'ai-partner-bot'
@@ -240,7 +235,6 @@ router.post('/create-ai-group', authenticate, requireEmailVerified, verifyAppChe
                 joinedAt: now,
                 lastActiveAt: now,
                 lastReadAt: now,
-                kickThreshold: userData.kickThreshold || 7,
                 readMessageCount: 0
             });
 
@@ -251,7 +245,6 @@ router.post('/create-ai-group', authenticate, requireEmailVerified, verifyAppChe
                 joinedAt: now,
                 lastActiveAt: now,
                 lastReadAt: now,
-                kickThreshold: 999,
                 readMessageCount: 0
             });
 
@@ -273,7 +266,6 @@ router.post('/create-ai-group', authenticate, requireEmailVerified, verifyAppChe
             transaction.update(userRef, {
                 groupIds: admin.firestore.FieldValue.arrayUnion(newGroupId),
                 groupId: newGroupId,
-                hasSetKickThreshold: true,
                 questCreatedGroup: true
             });
 
@@ -419,7 +411,6 @@ router.post('/join-group', authenticate, requireEmailVerified, verifyAppCheck, a
                     photoURL: userData.photoURL || '',
                     joinedAt: admin.firestore.FieldValue.serverTimestamp(),
                     lastActiveAt: admin.firestore.FieldValue.serverTimestamp(),
-                    kickThreshold: userData.kickThreshold || 3,
                     lastReadAt: admin.firestore.FieldValue.serverTimestamp(),
                     readMessageCount: 0
                 };
@@ -430,11 +421,9 @@ router.post('/join-group', authenticate, requireEmailVerified, verifyAppCheck, a
                     membersCount: updatedMembers.length,
                     memberPreviews: updatedPreviews,
                     [`memberJoinedAt.${uid}`]: admin.firestore.FieldValue.serverTimestamp(),
-                    [`memberKickThresholds.${uid}`]: userData.kickThreshold || 3,
                     lastMessageAt: admin.firestore.FieldValue.serverTimestamp(),
                     lastMessageByNickname: userData.nickname || 'Member',
                     lastMessageByUid: uid,
-                    lastInactivityCheckedAt: admin.firestore.FieldValue.serverTimestamp()
                 });
 
                 const memberRef = groupRef.collection('members').doc(uid);
@@ -613,7 +602,6 @@ router.post('/rejoin-group', authenticate, verifyAppCheck, async (req: Authentic
                     photoURL: userData.photoURL || '',
                     joinedAt: admin.firestore.FieldValue.serverTimestamp(),
                     lastActiveAt: admin.firestore.FieldValue.serverTimestamp(),
-                    kickThreshold: userData.kickThreshold || 3,
                     lastReadAt: admin.firestore.FieldValue.serverTimestamp(),
                     readMessageCount: 0
                 };
@@ -624,11 +612,9 @@ router.post('/rejoin-group', authenticate, verifyAppCheck, async (req: Authentic
                     membersCount: updatedMembers.length,
                     memberPreviews: updatedPreviews,
                     [`memberJoinedAt.${uid}`]: admin.firestore.FieldValue.serverTimestamp(),
-                    [`memberKickThresholds.${uid}`]: userData.kickThreshold || 3,
                     lastMessageAt: admin.firestore.FieldValue.serverTimestamp(),
                     lastMessageByNickname: userData.nickname || 'Member',
                     lastMessageByUid: uid,
-                    lastInactivityCheckedAt: admin.firestore.FieldValue.serverTimestamp()
                 });
 
                 const memberRef = groupRef.collection('members').doc(uid);
@@ -917,62 +903,6 @@ router.post('/kick-member', authenticate, verifyAppCheck, async (req: Authentica
     } catch (err) {
         console.error('Kick member failed:', err);
         sendErrorResponse(res, err, 'Kick failed');
-    }
-});
-
-// Update Kick Threshold
-router.post('/update-kick-threshold', authenticate, requireEmailVerified, verifyAppCheck, async (req: AuthenticatedRequest, res: Response) => {
-    try {
-        const validation = updateKickThresholdSchema.safeParse(req.body);
-        if (!validation.success) {
-            throw new ValidationError('Invalid input');
-        }
-
-        const { threshold } = validation.data;
-        const uid = req.user?.uid;
-        if (!uid) throw new ValidationError('Unauthorized');
-
-        const userRef = db.collection('users').doc(uid);
-        const userDoc = await userRef.get();
-        if (!userDoc.exists) {
-            console.error('[Groups] UserDoc not found for UID:', uid);
-            throw new NotFoundError('User not found');
-        }
-
-        const userData = userDoc.data()! as UserDocument;
-        const groupIds = userData.groupIds || (userData.groupId ? [userData.groupId] : []);
-
-        const userUpdate: admin.firestore.UpdateData<UserDocument> = {
-            kickThreshold: threshold,
-            hasSetKickThreshold: true
-        };
-
-        await userRef.update(userUpdate);
-
-        if (groupIds.length > 0) {
-            const batch = db.batch();
-            groupIds.forEach((gid: string) => {
-                const gRef = db.collection('groups').doc(gid);
-
-                // Update the new scalable subcollection
-                batch.set(gRef.collection('members').doc(uid), {
-                    kickThreshold: threshold
-                }, { merge: true });
-
-                // Also update the legacy map for backward compatibility in dashboards
-                batch.set(gRef, {
-                    memberKickThresholds: {
-                        [uid]: threshold
-                    }
-                }, { merge: true });
-            });
-            await batch.commit();
-        }
-
-        res.json({ success: true, cleanedUpGroups: [] });
-    } catch (error) {
-        console.error('Update threshold failed:', error);
-        sendErrorResponse(res, error, 'Update threshold failed');
     }
 });
 

@@ -32,15 +32,13 @@ import { useChatStore } from '../../store/use-chat-store';
 import { getGospelLibraryUrl } from '../../utils/gospel-library-mapper';
 import { useLanguage } from '../../hooks/use-language';
 import { getTodayReadingPlan } from '../../data/daily-reading-plan';
-import { enrichGroupUnity, calculateNearestKickDate } from '../../utils/group-utils';
+import { enrichGroupUnity } from '../../utils/group-utils';
 
 
 // Hooks
 import { useDashboardSync } from './hooks/use-dashboard-sync';
 import { useDashboardGroups } from './hooks/use-dashboard-groups';
 import { useDashboardNotifications } from './hooks/use-dashboard-notifications';
-import { useDashboardHabitPace } from './hooks/use-dashboard-habit-pace';
-import { useDashboardWarnings } from './hooks/use-dashboard-warnings';
 import { useDashboardInvitations } from './hooks/use-dashboard-invitations';
 import { useDashboardActions } from './hooks/use-dashboard-actions';
 import { useToday } from '../../hooks/use-today';
@@ -96,11 +94,11 @@ const Dashboard = () => {
   
   // 1. Core Hooks
   const syncState = useDashboardSync();
-  const { user, userData, status, isDataFetching: isUserDataFetching } = syncState;
+  const { user, userData, status } = syncState;
   const { isLetterAvailable } = useLetterAvailability(userData);
   const errorMessage = syncState.status === 'error' ? syncState.message : null;
   const paramGroupId = searchParams.get('groupId') || location.state?.groupId || location.state?.initialGroupId || null;
-  const { userGroups, activeGroupId, setActiveGroupId, isFetching: isGroupsFetching } = useDashboardGroups(userData, paramGroupId);
+  const { userGroups, activeGroupId, setActiveGroupId } = useDashboardGroups(userData, paramGroupId);
   const loading = status === 'loading' && !userData;
 
   useEffect(() => {
@@ -129,11 +127,6 @@ const Dashboard = () => {
       return () => clearTimeout(timer);
     }
   }, [loading, selectedView]);
-  const { 
-    showAutoKickModal, autoKickStep, setAutoKickStep,
-    selectedKickDays, setSelectedKickDays, handleAutoKickSubmit 
-  } = useDashboardHabitPace(userData, loading, false, t);
-
   const { isJoiningInvite } = useDashboardInvitations(
     user, userData, showWelcomeStory, setActiveGroupId, setSelectedView, t,
     () => {
@@ -143,9 +136,6 @@ const Dashboard = () => {
       }, 800);
     }
   );
-  const isDataFetching = (isUserDataFetching ?? false) || (isGroupsFetching ?? false);
-  const { warnings } = useDashboardWarnings(userData, userGroups, isDataFetching);
-
   const referenceDate = useMemo(() => {
     void today;
     return new Date();
@@ -160,10 +150,6 @@ const Dashboard = () => {
       };
     });
   }, [userGroups, unityOverrides, today, referenceDate]);
-
-  const kickDate = useMemo(() => {
-    return calculateNearestKickDate(userData, enrichedUserGroups);
-  }, [userData, enrichedUserGroups]);
 
   const { showNotifPrompt, handleEnableNotifications, handleCloseNotifPrompt } = useDashboardNotifications(userData, t);
   const { markWelcomeStorySeen, updateNickname, clearLastRecentGroup } = useDashboardActions(user, userData);
@@ -208,7 +194,7 @@ const Dashboard = () => {
       const timer = setTimeout(() => setShowWelcomeStory(true), 500);
       return () => clearTimeout(timer);
     }
-  }, [userData, loading, showAutoKickModal, selectedView]);
+  }, [userData, loading, selectedView]);
 
   // 3. Handlers
   const handleCloseWelcomeStory = async () => {
@@ -267,7 +253,7 @@ const Dashboard = () => {
 
   const isModalOpen = activeModal === 'newNote';
   const setIsModalOpen = (open: boolean) => setActiveModal(open ? 'newNote' : null);
-  const hasActiveModal = showWelcomeStory || showEditProfileModal || showAutoKickModal || showJoinSuccessModal || isModalOpen || !!activeModal;
+  const hasActiveModal = showWelcomeStory || showEditProfileModal || showJoinSuccessModal || isModalOpen || !!activeModal;
 
   return (
     <>
@@ -284,13 +270,13 @@ const Dashboard = () => {
       >
         {selectedView === 0 && (
           <DashboardOverview 
-            t={t} userData={userData} warnings={warnings} todayPlan={getTodayReadingPlan() || null} 
+            t={t} userData={userData} todayPlan={getTodayReadingPlan() || null}
             getReadingPlanUrl={(script) => getGospelLibraryUrl(null, script, language)}
             translateChapterField={translateChapterField} isJoiningInvite={isJoiningInvite} hasGroups={enrichedUserGroups.length > 0} 
             userGroups={enrichedUserGroups}
             setIsModalOpen={setIsModalOpen} setShowWelcomeStory={setShowWelcomeStory} 
             setShowEditProfileModal={setShowEditProfileModal} setNewNickname={setNewNickname}
-            kickDate={kickDate} hasActiveModal={hasActiveModal}
+            hasActiveModal={hasActiveModal}
             onGoToGroupChat={() => {
               // Always open the very first group when multiple groups exist
               const targetGid = enrichedUserGroups[0]?.id || (userData.groupIds && userData.groupIds[0]) || userData.groupId || activeGroupId;
@@ -349,9 +335,6 @@ const Dashboard = () => {
             showNotifPrompt={showNotifPrompt} handleEnableNotifications={handleEnableNotifications} handleCloseNotifPrompt={handleCloseNotifPrompt}
             showEditProfileModal={showEditProfileModal} setShowEditProfileModal={setShowEditProfileModal} 
             newNickname={newNickname} setNewNickname={setNewNickname} handleUpdateProfile={handleUpdateProfile}
-            showAutoKickModal={showAutoKickModal} autoKickStep={autoKickStep} setAutoKickStep={setAutoKickStep}
-            selectedKickDays={selectedKickDays} setSelectedKickDays={setSelectedKickDays}
-            handleAutoKickSubmit={handleAutoKickSubmit}
           />
         </Suspense>
       )}

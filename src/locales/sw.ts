@@ -1,4 +1,4 @@
-export default {
+﻿export default {
     "milestone": {
         "title": "Siku {days} Zimekamilika!",
         "label": "Kumbukumbu ya Masomo",
@@ -52,8 +52,6 @@ export default {
         "writeLetterBtn": "Andika Barua",
         "cardSealedTitle": "Sanduku la Wakati la Siku {days} Limefungwa",
         "cardSealedDesc": "Sasa Siku ya {current} / Litafunguliwa baada ya siku {remaining}",
-        "cardSosTitle": "Maneno Kutoka Kwako wa Zamani",
-        "postNowBtn": "Chapisha Dokezo Sasa",
         "cardSealedBadgeRemaining": "Zimesalia siku {remaining}",
         "cardSealedBadgeOpeningSoon": "Kufunguliwa hivi karibuni!",
         "toMyselfTitle": "Kwa nafsi yangu katika Siku ya {days}"
@@ -264,7 +262,6 @@ export default {
             "enable": "Wezesha Arifa",
             "later": "Baadaye"
         },
-        "inactivityWarning": "⚠️ {name}: Hakuna shughuli iliyothibitishwa. Utaondolewa kiotomatiki baada ya saa {hours} ikiwa hutatuma dokezo!",
         "studied": "Imesomwa",
         "notStudied": "Haijasomwa",
         "kickLimit": "Ukomo wa Kuondoka"
@@ -488,9 +485,7 @@ export default {
         "activeDaysAgo": "Hali siku {days} zilizopita",
         "activeMonthsAgo": "Hali miezi {months} iliyopita",
         "noActivity": "Hakuna shughuli za hivi karibuni",
-        "inactivityPolicyBanner": "⚠️ Ikiwa hutachapisha dokezo au ujumbe katika kikundi hiki kwa siku {days}, utaondolewa kiotomatiki.",
         "placeholderShare": "Tushiriki ulichojifunza leo!",
-        "placeholderInactivity": "⚠️ Kutofanya kazi kwa siku {days} kutasababisha kuondolewa kiotomatiki.",
         "placeholderEncourage": "Shiriki mawazo yako na kikundi.",
         "welcomeGuideButton": "Nimeelewa!",
         "unityAnnouncement": "☀️ **Hasa Utukufu wa Ufalme wa Selestia!** ☀️\n\n**Kila mshiriki ameshiriki alichojifunza!**",
@@ -533,15 +528,7 @@ export default {
         "cheerConfirmMessage": "Je, ungependa kumtumia ushangiliaji {nickname}?",
         "cheerConfirmButton": "Tuma Ushangiliaji",
         "cheerSent": "Ushangiliaji umetumwa!",
-        "autoKickConfirmTitle": "Thibitisha Lengo Lako",
-        "autoKickSuccess": "Kasi ya tabia imewekwa! Hebu tujenge tabia hii pamoja.",
-        "autoKickInitTitle": "Weka Lengo Lako la Mwendelezo",
-        "autoKickInitDesc": "Ili kusaidia kujenga tabia, Scripture Habit ina 'sheria ya kuondoka kiotomatiki'. Ikiwa hakuna machapisho kwa muda uliowekwa, utaondoka kwenye kikundi kwa muda ili kuweka kikundi kikiwa hai. Ungependa kuchapisha kila baada ya siku ngapi?",
-        "autoKickSelectedSubtext": "Jifunze maandiko angalau mara moja kila siku {days}",
         "next": "Inayofuata",
-        "habitPaceProfileTitle": "Lengo la {nickname}",
-        "habitPaceLetsTryTogether": "Hebu tujaribu pamoja!",
-        "habitPaceProfileDesc": "Chapisha kila baada ya siku {days} ili kubaki hai.",
         "aiGroupDefaultGroupName": "Scripture Habit AI",
         "aiGroupDefaultGroupDesc": "Kundi la kujifunza maandiko la 1-kwa-1 na Scripture Habit AI",
         "aiGroupWelcomeMessage": "Karibu kwenye Kundi la Scripture Habit AI! Tuwe tukijifunza maandiko na kushiriki mafundisho kila siku. Tunakuunga mkono! 📖✨\n*Kumbuka: AI inachapisha maelezo kila siku, lakini majibu ya moja kwa moja kwa {nickname} hayatumiki kwa sasa.",
@@ -783,8 +770,6 @@ export default {
         "note_posted_title": "📖 Mafunzo ya Maandiko",
         "note_posted_body": "{nickname} amechapisha andiko! ✨",
         "kick_title": "Taarifa ya Shughuli",
-        "kick_body": "⚠️ Umeondolewa kwenye '{groupName}' kwa sababu ya kutoshiriki. Tungefurahi kukuona tena utakapokuwa tayari! 💪",
-        "members_removed": "👋 **Wanachama {count}** wameondolewa kwa sababu ya kutoshiriki.",
         "member_leave_message": "👋 **{nickname}** aliondoka kwenye kikundi.",
         "member_kick_message": "🚫 **{nickname}** aliondolewa kwenye kikundi.",
         "group_created_welcome": "🎨 **{nickname}** ameunda kikundi! Karibu!",
@@ -828,9 +813,6 @@ export default {
         "page3Step2": "2. Shiriki ulichojifunza (Kujengana)",
         "page3Step3": "3. Ripoti za kila wiki za AI (Tafakari)",
         "page3ContentSuffix": " tunaunga mkono tabia bora ya {username} ya kujifunza maandiko.",
-        "page3RuleTitle": "Kwa Ajili Ya Kujenga Tabia",
-        "page3RuleContent1": "Ili kujenga tabia ya kikundi, kuna ahadi ya <strong style='color: #E53E3E;'>kushiriki ulichojifunza angalau mara moja kila siku 3〜7.</strong>",
-        "page3RuleContent2": "Ikiwa hakuna chapisho kwa siku 3〜7, utapumzika kiotomatiki (utaondoka), lakini unaweza kujiunga tena na kikundi hicho wakati wowote.",
         "page4Title": "Mafundisho na Maagano 50:22",
         "page4Quote": "\"Kwa sababu hiyo, yule ambaye huhubiri na yule apokeaye, huelewana, na wote hujengana na kufurahi kwa pamoja.\" - Yesu Kristo",
         "page4Content": "Ikiwa unaweza kuhisi furaha kupitia programu hii kama andiko hili linavyosema, nitafurahi sana. Hiyo ni furaha ya msanidi programu.",

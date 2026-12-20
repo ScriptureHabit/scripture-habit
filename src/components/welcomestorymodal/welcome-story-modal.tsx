@@ -5,7 +5,6 @@ import { useLanguage } from '../../hooks/use-language';
 import { UilTimes, UilCheck } from '@iconscout/react-unicons';
 import { triggerConfetti } from '../../utils/confetti-utils';
 import { UserData } from '../../types/user';
-import { DEFAULT_KICK_THRESHOLD } from '../../constants';
 import { useModalA11y } from '../../hooks/use-modal-a11y';
 
 interface WelcomeStoryModalProps {
@@ -47,7 +46,7 @@ const WelcomeStoryModal = ({ isOpen, onClose, userData }: WelcomeStoryModalProps
     if (!isOpen) return null;
 
     const handleNext = () => {
-        if (page < 5) {
+        if (page < 4) {
             setPage(page + 1);
         } else {
             // Trigger confetti on clicking 'はじめる' (on the last page)
@@ -113,20 +112,7 @@ const WelcomeStoryModal = ({ isOpen, onClose, userData }: WelcomeStoryModalProps
             )}
         </div>,
 
-        // Page 4: The Rule (New)
-        <div className="story-page" key="p3-rule">
-            <h2 className="story-title">{t('welcomeStory.page3RuleTitle')}</h2>
-            <div className="story-highlight-box" style={{ background: 'rgba(255, 100, 100, 0.1)', borderLeft: '4px solid #ff6b6b' }}>
-                {/* nosemgrep: typescript.react.security.audit.react-dangerouslysetinnerhtml.react-dangerouslysetinnerhtml */}
-                <p className="story-text" dangerouslySetInnerHTML={{ __html: t('welcomeStory.page3RuleContent1', { days: Number(userData?.kickThreshold || DEFAULT_KICK_THRESHOLD) }) }} />
-            </div>
-            <p className="story-text" style={{ marginTop: '1rem', fontSize: '0.95rem' }}>
-                {t('welcomeStory.page3RuleContent2', { days: Number(userData?.kickThreshold || DEFAULT_KICK_THRESHOLD) })}
-            </p>
-
-        </div>,
-
-        // Page 5: Vision
+        // Page 4: Vision
         <div className="story-page" key="p4">
             <h2 className="story-title">{t('welcomeStory.page4Title')}</h2>
             <div style={{ padding: '0 1rem' }}>
@@ -139,7 +125,7 @@ const WelcomeStoryModal = ({ isOpen, onClose, userData }: WelcomeStoryModalProps
             </div>
         </div>,
 
-        // Page 6: Start
+        // Page 5: Start
         <div className="story-page" key="p5">
             <img src="/images/mascot.webp" alt="Welcome Bird" className="story-image" style={{ transform: 'scale(1.2)' }} />
             <h2 className="story-title">{t('welcomeStory.page5Title')}</h2>
@@ -181,7 +167,7 @@ const WelcomeStoryModal = ({ isOpen, onClose, userData }: WelcomeStoryModalProps
                             onClick={handleNext}
                             disabled={!isNextVisible}
                         >
-                            {page === 5 ? t('welcomeStory.startButton') : t('welcomeStory.nextButton')}
+                            {page === 4 ? t('welcomeStory.startButton') : t('welcomeStory.nextButton')}
                         </button>
                     </div>
 

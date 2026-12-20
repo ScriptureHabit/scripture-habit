@@ -42,7 +42,6 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)('NoteService Integration T
                 members: [TEST_UID, 'other-user'],
                 timeZone: 'UTC',
                 createdAt: admin.firestore.Timestamp.now(),
-                lastInactivityCheckedAt: admin.firestore.Timestamp.now()
             } as GroupDocument);
         }
     });

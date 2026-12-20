@@ -104,7 +104,7 @@ export const useDashboardGroups = (userData: UserData | null, initialGroupId: st
         );
 
         // 2. Individual member status listeners removed to save read costs.
-        // memberJoinedAt, memberLastActive, memberKickThresholds are already denormalized inside Group.
+        // memberJoinedAt and memberLastActive are already denormalized inside Group.
 
         return unsubGroups;
     }, [userData?.uid, groupIdsKey, groupIds]);

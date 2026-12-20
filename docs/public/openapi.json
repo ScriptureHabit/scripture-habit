@@ -1101,28 +1101,6 @@
         }
       }
     },
-    "/api/cron/check-inactive-users": {
-      "all": {
-        "tags": [
-          "Cron & Maintenance"
-        ],
-        "summary": "Check Inactive Users",
-        "description": "Evaluates member inactivity thresholds and automatically removes inactive members if threshold is breached.",
-        "security": [
-          {
-            "cronSecret": []
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Inactivity check complete"
-          },
-          "401": {
-            "description": "Unauthorized"
-          }
-        }
-      }
-    },
     "/api/groups/reset-unity-if-midnight": {
       "post": {
         "tags": [
@@ -1273,41 +1251,6 @@
           },
           "403": {
             "description": "Forbidden (Owner only)"
-          }
-        }
-      }
-    },
-    "/api/groups/update-kick-threshold": {
-      "post": {
-        "tags": [
-          "Groups & Chat"
-        ],
-        "summary": "Update Autokick Inactivity Threshold",
-        "description": "Configures personal habit pace (autokick threshold between 3 and 7 days).",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "required": [
-                  "kickThreshold"
-                ],
-                "properties": {
-                  "kickThreshold": {
-                    "type": "integer",
-                    "minimum": 3,
-                    "maximum": 7,
-                    "example": 5
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Kick threshold updated successfully"
           }
         }
       }
@@ -1795,36 +1738,6 @@
         "responses": {
           "200": {
             "description": "Feedback submitted successfully"
-          }
-        }
-      }
-    },
-    "/api/cron/test-inactive-check/{groupId}": {
-      "get": {
-        "tags": [
-          "Cron & Maintenance"
-        ],
-        "summary": "Test Inactivity Check (Dry-Run Simulation)",
-        "description": "Performs a read-only dry run inactivity diagnostic on a group without making database modifications.",
-        "security": [
-          {
-            "cronSecret": []
-          }
-        ],
-        "parameters": [
-          {
-            "name": "groupId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "example": "grp_abc123"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Diagnostic report generated successfully"
           }
         }
       }

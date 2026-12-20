@@ -7,7 +7,7 @@ Accepted
 2026-04-10
 
 ## Context
-Scripture Habit is a collaborative scripture study platform featuring real-time group chat, daily study note sharing, habit milestone celebrations, and group membership governance (e.g. strict 5-member limit per group, auto-kick after 3 days of inactivity).
+Scripture Habit is a collaborative scripture study platform featuring real-time group chat, daily study note sharing, habit milestone celebrations, and group membership governance (e.g. strict 5-member limit per group).
 
 Firebase Firestore provides both a Client SDK (which allows direct reads/writes from the browser) and an Admin SDK (for privileged server execution). A naive Firebase application uses direct client writes with Firestore Security Rules.
 

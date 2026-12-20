@@ -1,4 +1,4 @@
-import { Language } from '../config/languages';
+﻿import { Language } from '../config/languages';
 
 const uiModules = import.meta.glob<{ default: Record<string, unknown> }>(['./*.ts', '!./i18n.ts', '!./registry.ts', '!./scripture-metadata.ts', '!./initial-translations.ts']);
 

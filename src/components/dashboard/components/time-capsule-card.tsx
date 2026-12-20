@@ -5,26 +5,20 @@ import { useLanguage } from '../../../hooks/use-language';
 import { 
   UilEnvelopeLock, 
   UilEnvelopeAlt, 
-  UilExclamationTriangle, 
   UilPen, 
-  UilPlusCircle 
 } from '@iconscout/react-unicons';
 import './time-capsule-card.css';
 
 interface TimeCapsuleCardProps {
   userData: UserData;
-  warnings?: Array<{ name: string; hoursRemaining: number }>;
-  setIsModalOpen?: (open: boolean) => void;
 }
 
 export function TimeCapsuleCard({
-  userData,
-  warnings = [],
-  setIsModalOpen
+  userData
 }: TimeCapsuleCardProps) {
   const { t } = useLanguage();
   const { openCreateModal } = useTimeCapsuleStore();
-  const { sealedCapsule, nextTargetDays, activeSosMessage, loading } = useTimeCapsule(userData);
+  const { sealedCapsule, nextTargetDays, loading } = useTimeCapsule(userData);
 
   // Do not show for demo users
   if (userData.isAnonymousDemo) {
@@ -53,44 +47,6 @@ export function TimeCapsuleCard({
   }
 
   const currentDays = userData.daysStudiedCount || 0;
-  const isCrisis = warnings.length > 0;
-
-  // 1. SOS Crisis State (Less than 24h remaining & has SOS message)
-  if (isCrisis && activeSosMessage) {
-    const handlePostNote = () => {
-      const targetElement = document.querySelector<HTMLElement>('[data-testid="new-note-button"]') ||
-                            document.querySelector<HTMLElement>('.share-learning-cta') ||
-                            document.querySelector<HTMLElement>('.new-note-btn');
-
-      if (targetElement) {
-        targetElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        targetElement.focus();
-      } else if (setIsModalOpen) {
-        setIsModalOpen(true);
-      }
-    };
-
-    return (
-      <div className="time-capsule-card state-sos fade-in" data-testid="time-capsule-sos-card">
-        <div className="sos-card-header">
-          <UilExclamationTriangle size="20" />
-          <span>{t('timeCapsule.cardSosTitle')}</span>
-        </div>
-        <div className="sos-card-message">
-          "{activeSosMessage}"
-        </div>
-        <button 
-          className="sos-card-action-btn" 
-          onClick={handlePostNote}
-          data-testid="sos-post-note-btn"
-        >
-          <UilPlusCircle size="16" />
-          <span>{t('timeCapsule.postNowBtn')}</span>
-        </button>
-      </div>
-    );
-  }
-
   // 2. Sealed State (User has an active capsule)
   if (sealedCapsule) {
     const target = sealedCapsule.targetDays;

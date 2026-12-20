@@ -186,16 +186,6 @@ export const sendCheerSchema = z.object({
     senderTimeZone: z.string().optional()
 });
 
-export const updateKickThresholdSchema = z.object({
-    threshold: z.number().int().min(1).max(30)
-});
-
-export type UpdateKickThresholdRequest = z.infer<typeof updateKickThresholdSchema>;
-export interface UpdateKickThresholdResponse {
-    success: boolean;
-    cleanedUpGroups: string[];
-}
-
 export const reportSchema = z.object({
     messageId: z.string().min(1),
     groupId: z.string().optional().nullable(),

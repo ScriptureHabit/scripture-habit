@@ -60,7 +60,6 @@ export interface GroupDocument {
     memberPreviews?: MemberPreview[];
     memberLastActive?: Record<string, FirestoreTimestamp>;
     memberLastReadAt?: Record<string, FirestoreTimestamp>;
-    memberKickThresholds?: Record<string, number>;
     memberJoinedAt?: Record<string, FirestoreTimestamp>;
     
     // Stats & History
@@ -82,7 +81,6 @@ export interface GroupDocument {
 
     // Metadata
     createdAt?: FirestoreTimestamp;
-    lastInactivityCheckedAt?: FirestoreTimestamp;
     groupStreak?: number;
     
     // Localization
@@ -104,7 +102,6 @@ export interface GroupMemberDocument {
     lastNoteAt?: FirestoreTimestamp;
     readMessageCount?: number;
     joinedAt?: FirestoreTimestamp;
-    kickThreshold?: number;
 }
 
 /**
@@ -122,8 +119,6 @@ export interface UserDocument {
     // Group Status
     groupId?: string;
     groupIds?: string[];
-    kickThreshold?: number;
-    hasSetKickThreshold?: boolean;
     lastRecentGroup?: RecentGroupInfo;
     
     // Activity & System

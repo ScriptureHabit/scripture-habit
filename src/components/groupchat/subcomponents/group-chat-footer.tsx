@@ -1,18 +1,14 @@
 import { FormEvent } from 'react';
-import { UilTimes } from '@iconscout/react-unicons';
 import MessageInput from './message-input';
 import { useMessageInput } from '../hooks/interaction/use-message-input';
 import { 
-    useChatData, 
     useChatMessageActions, 
     useChatUIActions 
 } from '../hooks/use-chat-context';
 import { useChatStore } from '../../../store/use-chat-store';
-import { DEFAULT_KICK_THRESHOLD } from '../../../constants';
 import { useModalStore } from '../../../store/use-modal-store';
 
 const GroupChatFooter = () => {
-    const { userData } = useChatData();
     const { handleSendMessage } = useChatMessageActions();
     const { 
         t, tArray, scrollToBottom, onInputFocusChange, 
@@ -21,9 +17,8 @@ const GroupChatFooter = () => {
     
     // Zustand States
     const { 
-        replyTo, setReplyTo, showInactivityPolicyBanner,
-        editingMessage, showDeleteMessageModal, showUnityModal, showInviteModal, showReportModal,
-        setShowInactivityPolicyBanner
+        replyTo, setReplyTo,
+        editingMessage, showDeleteMessageModal, showUnityModal, showInviteModal, showReportModal
     } = useChatStore();
     const { activeModal } = useModalStore();
 
@@ -34,23 +29,12 @@ const GroupChatFooter = () => {
     } = useMessageInput(
         t, 
         tArray, 
-        userData, 
         handleSendMessage, 
         scrollToBottom
     );
 
-    const handleDismissInactivityBanner = () => {
-        setShowInactivityPolicyBanner(false);
-    };
-
     return (
         <>
-        {showInactivityPolicyBanner && (
-            <div className="inactivity-policy-banner">
-            <span>{t('groupChat.inactivityPolicyBanner', { days: userData?.kickThreshold || DEFAULT_KICK_THRESHOLD })}</span>
-            <button className="inactivity-policy-dismiss" onClick={handleDismissInactivityBanner} aria-label={t('common.dismiss')}><UilTimes size="16" /></button>
-            </div>
-        )}
         <MessageInput
             handleSendMessage={(e: FormEvent) => onSendMessage(e)}
             isAnyModalOpen={isAnyModalOpen}

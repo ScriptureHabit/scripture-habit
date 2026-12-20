@@ -307,8 +307,8 @@ describe('Auth Route Integration', () => {
             expect(userData.nickname).toBe('Reg User');
             expect(userData.timeZone).toBe('Europe/London');
             expect(userData.language).toBe('es');
-            expect(userData.kickThreshold).toBe(3);
-            expect(userData.hasSetKickThreshold).toBe(false);
+            expect(userData.kickThreshold).toBeUndefined();
+            expect(userData.hasSetKickThreshold).toBeUndefined();
             expect(userData.hasSeenWelcomeStory).toBe(false);
             expect(userData.hasSeenTour).toBe(false);
             expect(userData.hasSeenGroupOptionsTour).toBe(false);
@@ -370,7 +370,7 @@ describe('Auth Route Integration', () => {
             expect(res.status).toBe(201);
             const userSnap = await db.collection('users').doc(USER_ID).get();
             const userData = userSnap.data()!;
-            expect(userData.hasSetKickThreshold).toBe(true);
+            expect(userData.hasSetKickThreshold).toBeUndefined();
             expect(userData.hasSeenWelcomeStory).toBe(true);
         });
 

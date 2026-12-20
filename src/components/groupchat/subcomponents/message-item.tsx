@@ -45,8 +45,7 @@ const MessageItem = memo(({
   const displayNickname = useTranslatedNickname(msg.senderId, originalNickname, language);
 
   if (msg.senderId === 'system' || msg.isSystemMessage) {
-    const kickThreshold = userData && 'kickThreshold' in userData ? userData.kickThreshold : undefined;
-    return <SystemMessage msg={msg} t={t} kickThreshold={kickThreshold as number | undefined} />;
+    return <SystemMessage msg={msg} t={t} />;
   }
 
   const isAiBot = msg.senderId === 'ai-partner-bot';

@@ -41,8 +41,6 @@ interface ChatUIState {
   showReportModal: boolean;
   setShowReportModal: (show: boolean) => void;
   
-  showInactivityPolicyBanner: boolean;
-  setShowInactivityPolicyBanner: (show: boolean) => void;
   
   showMobileMenu: boolean;
   setShowMobileMenu: (show: boolean) => void;
@@ -97,8 +95,6 @@ export const useChatStore = create<ChatUIState>((set) => ({
   showReportModal: false,
   setShowReportModal: (show) => set({ showReportModal: show }),
   
-  showInactivityPolicyBanner: false,
-  setShowInactivityPolicyBanner: (show) => set({ showInactivityPolicyBanner: show }),
   
   showMobileMenu: false,
   setShowMobileMenu: (show) => set({ showMobileMenu: show }),
@@ -126,7 +122,6 @@ export const useChatStore = create<ChatUIState>((set) => ({
     showUnityModal: false,
     showInviteModal: false,
     showReportModal: false,
-    showInactivityPolicyBanner: false,
     showMobileMenu: false,
     cheerTarget: null,
     reportReason: '',

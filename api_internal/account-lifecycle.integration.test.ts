@@ -52,7 +52,6 @@ describe('Account Lifecycle Integration', () => {
             expect(initRes.status).toBe(201);
             const initData = await initRes.json();
             expect(initData.userData.nickname).toBe('Newcomer');
-            expect(initData.userData.kickThreshold).toBe(3);
 
             // Verify Firestore
             const userSnap = await db.collection('users').doc(uid).get();

@@ -1,4 +1,4 @@
-export default {
+﻿export default {
     "milestone": {
         "title": "Đạt {days} ngày!",
         "label": "Nhật ký học tập",
@@ -52,8 +52,6 @@ export default {
         "writeLetterBtn": "Viết thư",
         "cardSealedTitle": "Hộp thời gian Ngày {days} đang niêm phong",
         "cardSealedDesc": "Hiện tại Ngày {current} / Mở sau {remaining} ngày nữa",
-        "cardSosTitle": "Lời nhắn từ quá khứ của bạn",
-        "postNowBtn": "Đăng ghi chú ngay",
         "cardSealedBadgeRemaining": "Còn {remaining} ngày",
         "cardSealedBadgeOpeningSoon": "Sắp mở!",
         "toMyselfTitle": "Gửi bản thân vào Ngày {days}"
@@ -264,7 +262,6 @@ export default {
             "enable": "Bật Thông báo",
             "later": "Để Sau"
         },
-        "inactivityWarning": "⚠️ {name}: Không tìm thấy hoạt động học tập. Bạn sẽ tự động bị xóa sau {hours} giờ nữa nếu không đăng ghi chép!",
         "studied": "Đã học",
         "notStudied": "Chưa học",
         "kickLimit": "Hạn chót rời nhóm"
@@ -488,9 +485,7 @@ export default {
         "activeDaysAgo": "Hoạt động {days} ngày trước",
         "activeMonthsAgo": "Hoạt động > {months} tháng trước",
         "noActivity": "Không có hoạt động gần đây",
-        "inactivityPolicyBanner": "⚠️ Nếu bạn không đăng ghi chép hoặc tin nhắn trong nhóm này trong {days} ngày, bạn sẽ tự động bị xóa.",
         "placeholderShare": "Hãy chia sẻ những gì bạn đã học được hôm nay!",
-        "placeholderInactivity": "⚠️ Không hoạt động trong {days} ngày sẽ bị tự động xóa.",
         "placeholderEncourage": "Chia sẻ suy nghĩ của bạn với nhóm.",
         "welcomeGuideButton": "Đã hiểu!",
         "unityAnnouncement": "☀️ **Chính là Vinh quang của Vương quốc Thượng giới!** ☀️\n\n**Tất cả các thành viên đã chia sẻ bài học của mình!**",
@@ -533,15 +528,7 @@ export default {
         "cheerConfirmMessage": "Bạn có muốn gửi lời khích lệ cho {nickname} không?",
         "cheerConfirmButton": "Gửi lời khích lệ",
         "cheerSent": "Đã gửi lời khích lệ!",
-        "autoKickConfirmTitle": "Xác nhận mục tiêu của bạn",
-        "autoKickSuccess": "Đã thiết lập nhịp độ thói quen! Hãy cùng nhau xây dựng thói quen này.",
-        "autoKickInitTitle": "Đặt mục tiêu của bạn!",
-        "autoKickInitDesc": "Scripture Habit có 'quy tắc tự động rời nhóm' để giúp ngăn ngừa việc bỏ cuộc.\nHãy chọn mục tiêu cá nhân của bạn dưới đây. (Nếu bạn chưa chắc chắn, chúng tôi khuyên bạn nên bắt đầu với 7 ngày một lần.)",
-        "autoKickSelectedSubtext": "Học thánh thư ít nhất một lần mỗi {days} ngày",
         "next": "Tiếp theo",
-        "habitPaceProfileTitle": "Mục tiêu của {nickname}",
-        "habitPaceLetsTryTogether": "Cùng nhau cố lên!",
-        "habitPaceProfileDesc": "Đăng bài một lần mỗi {days} ngày để duy trì hoạt động.",
         "aiGroupDefaultGroupName": "Scripture Habit AI",
         "aiGroupDefaultGroupDesc": "Nhóm học tập kinh thánh 1-on-1 với AI",
         "aiGroupWelcomeMessage": "Chào mừng bạn đến với Nhóm AI! Hãy cùng nhau học kinh thánh và chia sẻ cảm nhận mỗi ngày nhé. Úng hộ bạn! 📖✨\n*Lưu ý: AI sẽ đăng ghi chú hàng ngày, nhưng chưa thể phản hồi trực tiếp cho {nickname} ở giai đoạn này.",
@@ -783,8 +770,6 @@ export default {
         "note_posted_title": "📖 Học hỏi thánh thư",
         "note_posted_body": "{nickname} đã đăng một ghi chú! ✨",
         "kick_title": "Cập nhật hoạt động",
-        "kick_body": "⚠️ Bạn đã bị xóa khỏi '{groupName}' do không hoạt động. Chúng tôi rất mong bạn quay lại khi đã sẵn sàng! 💪",
-        "members_removed": "👋 **{count} thành viên** đã bị xóa do không hoạt động.",
         "member_leave_message": "👋 **{nickname}** đã rời khỏi nhóm.",
         "member_kick_message": "🚫 **{nickname}** đã bị xóa khỏi nhóm.",
         "group_created_welcome": "🎨 **{nickname}** đã tạo nhóm! Chào mừng!",
@@ -828,9 +813,6 @@ export default {
         "page3Step2": "2. Chia sẻ những gì bạn đã học (Gây dựng)",
         "page3Step3": "3. Báo cáo AI hàng tuần (Suy ngẫm)",
         "page3ContentSuffix": " chúng tôi hỗ trợ thói quen học thánh thư tốt hơn của {username}.",
-        "page3RuleTitle": "Để Xây Dựng Thói Quen",
-        "page3RuleContent1": "Để xây dựng thói quen, có một lời hứa là sẽ <strong style='color: #E53E3E;'>chia sẻ những gì bạn học được ít nhất 3〜7 ngày một lần.</strong>",
-        "page3RuleContent2": "Nếu không có bài đăng nào trong 3〜7 ngày, bạn sẽ tự động tạm nghỉ (thoát), nhưng bạn luôn có thể gia nhập lại cùng một nhóm đó.",
         "page4Title": "Giáo Lý và Giao Ước 50:22",
         "page4Quote": "\"Vậy nên, người thuyết giảng và người nhận hiểu được nhau, và cả hai được gây dựng và cùng nhau vui vẻ.\" - Chúa Giê Su Ky Tô",
         "page4Content": "Nếu bạn có thể cảm thấy niềm vui qua ứng dụng này như câu thánh thư này nói, tôi sẽ rất hạnh phúc. Đó là niềm vui của một nhà phát triển.",

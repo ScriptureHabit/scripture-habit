@@ -1,8 +1,6 @@
 import { Group, Message } from '../types/chat';
-import { UserData } from '../types/user';
 import { calculateUnityPercentage } from './unity-utils';
 import { formatDateInTimeZone, normalizeDateString, parseTimestampToDate, parseTimestampToMillis } from './time-utils';
-import { DEFAULT_KICK_THRESHOLD } from '../constants';
 
 /**
  * Enriches a group object with the correct display unity percentage,
@@ -51,46 +49,6 @@ export const enrichGroupUnity = (
     ...group,
     unityPercentage: finalPercentage
   };
-};
-
-/**
- * Calculates the date string (YYYY-MM-DD) for the auto-kick deadline.
- * If multiple groups have different thresholds, returns the earliest one.
- */
-export const calculateNearestKickDate = (userData: UserData | null, userGroups: Group[]): string | null => {
-  if (!userData || !userGroups || userGroups.length === 0) return null;
-
-  const kickDates: number[] = [];
-  
-  userGroups.forEach(group => {
-    // Priority: Group-specific member threshold > Group global member threshold > MemberStatus > User default threshold > Fallback 3
-    const threshold = (group.memberKickThresholds && group.memberKickThresholds[userData.uid]) || 
-                     group.myMemberStatus?.kickThreshold ||
-                     userData.kickThreshold || DEFAULT_KICK_THRESHOLD;
-    
-    const candidateTimestamps = [
-      userData.lastPostAt,
-      (group.lastNoteByUid === userData.uid ? group.lastNoteAt : null),
-      group.memberJoinedAt?.[userData.uid] || group.myMemberStatus?.joinedAt
-    ];
-
-    const dates = candidateTimestamps
-      .map(t => t ? parseTimestampToDate(t) : null)
-      .filter((d): d is Date => d !== null && !isNaN(d.getTime()));
-
-    if (dates.length > 0) {
-      const lastActiveDate = new Date(Math.max(...dates.map(d => d.getTime())));
-      const kickDeadline = new Date(lastActiveDate);
-      kickDeadline.setDate(kickDeadline.getDate() + threshold);
-      kickDates.push(kickDeadline.getTime());
-    }
-  });
-
-  if (kickDates.length === 0) return null;
-  
-  const earliestKickDate = new Date(Math.min(...kickDates));
-  // Use YYYY-MM-DD format consistent with studiedDates
-  return earliestKickDate.toLocaleDateString('sv-SE');
 };
 
 /**

@@ -1,4 +1,4 @@
-export default {
+﻿export default {
     "milestone": {
         "title": "ครบ {days} วันแล้ว!",
         "label": "บันทึกการเรียนรู้",
@@ -52,8 +52,6 @@ export default {
         "writeLetterBtn": "เขียนจดหมาย",
         "cardSealedTitle": "ไทม์แคปซูลวันที่ {days} ถูกผนึกอยู่",
         "cardSealedDesc": "ปัจจุบันวันที่ {current} / จะเปิดในอีก {remaining} วัน",
-        "cardSosTitle": "ข้อความจากตัวคุณในอดีต",
-        "postNowBtn": "โพสต์บันทึกตอนนี้",
         "cardSealedBadgeRemaining": "เหลืออีก {remaining} วัน",
         "cardSealedBadgeOpeningSoon": "เปิดเร็วๆ นี้!",
         "toMyselfTitle": "ถึงตัวเองในวันที่ {days}"
@@ -264,7 +262,6 @@ export default {
             "enable": "เปิดใช้งานการแจ้งเตือน",
             "later": "ไว้ทีหลัง"
         },
-        "inactivityWarning": "⚠️ {name}: ไม่พบกิจกรรมการเรียนรู้ หากคุณไม่โพสต์โน้ตภายใน {hours} ชั่วโมง คุณจะถูกลบออกจากกลุ่มโดยอัตโนมัติ!",
         "studied": "เรียนแล้ว",
         "notStudied": "ยังไม่ได้เรียน",
         "kickLimit": "Exit Limit"
@@ -488,9 +485,7 @@ export default {
         "activeDaysAgo": "ใช้งานเมื่อ {days} วันที่แล้ว",
         "activeMonthsAgo": "ใช้งานเมื่อ {months} เดือนที่แล้ว",
         "noActivity": "ไม่มีกิจกรรมล่าสุด",
-        "inactivityPolicyBanner": "⚠️ หากคุณไม่โพสต์บันทึกหรือข้อความในกลุ่มนี้เป็นเวลา {days} วัน คุณจะถูกลบออกโดยอัตโนมัติ",
         "placeholderShare": "มาแบ่งปันสิ่งที่คุณเรียนรู้วันนี้กันเถอะ!",
-        "placeholderInactivity": "⚠️ ไม่มีความเคลื่อนไหว {days} วันจะถูกลบออกอัตโนมัติ",
         "placeholderEncourage": "แบ่งปันความคิดของคุณกับกลุ่ม",
         "welcomeGuideButton": "เข้าใจแล้ว!",
         "unityAnnouncement": "☀️ **รัศมีภาพแห่งอาณาจักรซีเลสเชียลอย่างแท้จริง!** ☀️\n\n**สมาชิกทุกคนได้แบ่งปันการเรียนรู้ของพวกเขาแล้ว!**",
@@ -533,15 +528,7 @@ export default {
         "cheerConfirmMessage": "คุณต้องการส่งกำลังใจให้ {nickname} หรือไม่?",
         "cheerConfirmButton": "ส่งกำลังใจ",
         "cheerSent": "ส่งกำลังใจเรียบร้อยแล้ว!",
-        "autoKickConfirmTitle": "ยืนยันเป้าหมายของคุณ",
-        "autoKickSuccess": "ตั้งค่าจังหวะนิสัยแล้ว! มาสร้างนิสัยนี้ไปด้วยกัน",
-        "autoKickInitTitle": "ตั้งเป้าหมายของคุณ!",
-        "autoKickInitDesc": "Scripture Habit มี 'กฎการออกจากกลุ่มอัตโนมัติ' เพื่อช่วยป้องกันการล้มเลิก\nกำหนดเป้าหมายของคุณด้านล่าง (หากไม่แน่ใจ แนะนำให้เริ่มต้นด้วยทุกๆ 7 วัน)",
-        "autoKickSelectedSubtext": "ศึกษาพระคัมภีร์อย่างน้อยหนึ่งครั้งทุกๆ {days} วัน",
         "next": "ถัดไป",
-        "habitPaceProfileTitle": "เป้าหมายของ {nickname}",
-        "habitPaceLetsTryTogether": "มาลุยด้วยกันเลย!",
-        "habitPaceProfileDesc": "โพสต์ทุกๆ {days} วันเพื่อใช้งานต่อไป",
         "aiGroupDefaultGroupName": "Scripture Habit AI",
         "aiGroupDefaultGroupDesc": "กลุ่มศึกษาพระคัมภีร์แบบตัวต่อตัวกับ AI",
         "aiGroupWelcomeMessage": "ยินดีต้อนรับสู่กลุ่ม AI! มาศึกษาพระคัมภีร์และแบ่งปันข้อคิดด้วยกันทุกวัน เป็นกำลังใจให้คุณนะ! 📖✨\n*หมายเหตุ: AI จะโพสต์โน้ตทุกวัน แต่ยังไม่สามารถตอบกลับ {nickname} โดยตรงได้ในขณะนี้",
@@ -783,8 +770,6 @@ export default {
         "note_posted_title": "📖 การศึกษาพระคัมภีร์",
         "note_posted_body": "{nickname} โพสต์บันทึกแล้ว! ✨",
         "kick_title": "อัปเดตกิจกรรม",
-        "kick_body": "⚠️ คุณถูกนำออกจากกลุ่ม '{groupName}' เนื่องจากไม่มีความเคลื่อนไหว เรายินดีต้อนรับคุณกลับเสมอเมื่อคุณพร้อม! 💪",
-        "members_removed": "👋 **สมาชิก {count} ท่าน** ถูกนำออกจากกลุ่มเนื่องจากไม่มีความเคลื่อนไหว",
         "member_leave_message": "👋 **{nickname}** ได้ออกจากกลุ่มแล้ว",
         "member_kick_message": "🚫 **{nickname}** ถูกนำออกจากกลุ่มแล้ว",
         "group_created_welcome": "🎨 **{nickname}** สร้างกลุ่มแล้ว! ยินดีต้อนรับ!",
@@ -828,9 +813,6 @@ export default {
         "page3Step2": "2. แบ่งปันสิ่งที่คุณได้เรียนรู้ (การเสริมสร้าง)",
         "page3Step3": "3. รายงาน AI รายสัปดาห์ (การไตร่ตรอง)",
         "page3ContentSuffix": " เราสนับสนุน {username} ให้มีนิสัยการศึกษาพระคัมภีร์ที่ดีขึ้น",
-        "page3RuleTitle": "เพื่อการสร้างนิสัย",
-        "page3RuleContent1": "เพื่อสร้างนิสัย เรามีสัญญาที่จะ <strong style='color: #E53E3E;'>แบ่งปันการเรียนรู้ของคุณอย่างน้อยหนึ่งครั้งทุก 3〜7 วัน</strong>",
-        "page3RuleContent2": "หากไม่มีการโพสต์เป็นเวลา 3〜7 วัน คุณจะพัก (ออกจากกลุ่ม) โดยอัตโนมัติ แต่คุณสามารถกลับเข้าร่วมกลุ่มเดิมได้เสมอ",
         "page4Title": "หลักคำสอนและพันธสัญญา 50:22",
         "page4Quote": "\"ดังนั้น, คนที่สั่งสอนและคนที่รับ, เข้าใจกัน, และทั้งสองได้รับการจรรโลงใจและชื่นชมยินดีด้วยกัน.\" - พระเยซูคริสต์",
         "page4Content": "หากคุณรู้สึกถึงความสุขผ่านแอปนี้ตามที่พระคัมภีร์ข้อนี้กล่าวไว้ ผมจะมีความสุขมาก เป็นความปิติยินดีของนักพัฒนา",

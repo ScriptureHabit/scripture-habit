@@ -151,8 +151,6 @@ async function seedExistingUser() {
             language: u.language,
             lastPostAt: admin.firestore.Timestamp.fromMillis(Date.now() - 1 * 24 * 60 * 60 * 1000),
             createdAt: threeDaysAgo,
-            hasSetKickThreshold: true,
-            kickThreshold: 3,
             hasCompletedOnboarding: true,
             questCreatedGroup: true,
             questPostedNote: true
@@ -279,12 +277,10 @@ async function seedExistingUser() {
 
     const joinedAtMap: Record<string, Timestamp> = {};
     const memberLastActiveMap: Record<string, Timestamp> = {};
-    const memberKickThresholds: Record<string, number> = {};
 
     for (const uid of dailyUids) {
         joinedAtMap[uid] = threeDaysAgo;
         memberLastActiveMap[uid] = now;
-        memberKickThresholds[uid] = uid === 'seeder-charlie' ? 1 : 3; // Charlie has a 1-day threshold
     }
 
     memberLastActiveMap['seeder-charlie'] = admin.firestore.Timestamp.fromMillis(Date.now() - 2 * 24 * 60 * 60 * 1000);
@@ -309,7 +305,6 @@ async function seedExistingUser() {
         memberPreviews: dailyUsers.map(u => ({ uid: u.uid, nickname: u.nickname })),
         memberJoinedAt: joinedAtMap,
         memberLastActive: memberLastActiveMap,
-        memberKickThresholds: memberKickThresholds,
         timeZone: 'Asia/Tokyo'
     });
 
@@ -322,7 +317,6 @@ async function seedExistingUser() {
             photoURL: u.photoURL,
             joinedAt: joinedAtMap[u.uid] || now,
             lastActive: memberLastActiveMap[u.uid] || now,
-            kickThreshold: memberKickThresholds[u.uid] || 3,
             status: u.streakCount > 0 ? 'active' : 'idle'
         });
     }

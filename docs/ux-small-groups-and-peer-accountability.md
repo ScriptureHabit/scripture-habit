@@ -87,7 +87,6 @@ flowchart TD
 | **Direct Invite Links** | Empowers users to seed circles with established relationships. |
 | **Dedicated AI Partner Circle** | Offers a private 1-on-1 space with the AI bot for users preferring individual study. |
 | **Unity Percentage (Team Metric)** | Replaces individual leaderboards with a shared completion goal. |
-| **Automated Inactivity Purging** | Removes dormant accounts to keep remaining active members engaged. |
 
 ---
 
@@ -97,5 +96,4 @@ flowchart TD
 - [Milestone Celebrations & Retention Psychology](./logic-milestone-retention.md)
 - [Group Chat Architecture & Implementation](./groupchat-construction-guide.md)
 - [Group Invites & Joining Pipeline](./group-invites.md)
-- [Inactivity & Auto-Kick Engine](./inactivity-and-autokick.md)
 - [Unity Participation Architecture](./unity-participation.md)

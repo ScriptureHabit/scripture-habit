@@ -210,14 +210,6 @@ export function useTimeCapsule(userData: UserData | null) {
     [uid]
   );
 
-  // SOS Message for crisis / habit rule warning
-  const activeSosMessage = useMemo(() => {
-    if (sealedCapsule && sealedCapsule.sosMessage) {
-      return sealedCapsule.sosMessage;
-    }
-    return null;
-  }, [sealedCapsule]);
-
   return {
     sealedCapsule,
     unlockedCapsules,
@@ -227,7 +219,6 @@ export function useTimeCapsule(userData: UserData | null) {
     saveDraft,
     clearDraft,
     createTimeCapsule,
-    unlockTimeCapsule,
-    activeSosMessage
+    unlockTimeCapsule
   };
 }

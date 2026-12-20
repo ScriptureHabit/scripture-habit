@@ -17,10 +17,10 @@ This document outlines the architecture, data management, and visual components 
                                │   (Main Container)      │
                                └────────────┬────────────┘
                                             │
-        ┌──────────────────┬────────────────┼─────────────────┬──────────────────┐
-        ▼                  ▼                ▼                 ▼                  ▼
-useDashboardSync   useDashboardGroups useHabitPace/Warnings  DashboardLayout      MyNotes
-(Auth/User Sync)   (Group Selection)  (Pace Settings)      (Overview/Calendar) (Search/List)
+        ┌──────────────────┬────────────────┼──────────────────┐
+        ▼                  ▼                ▼                  ▼
+useDashboardSync   useDashboardGroups DashboardLayout      MyNotes
+(Auth/User Sync)   (Group Selection) (Overview/Calendar) (Search/List)
                                                                                   │
                                                                                   ▼
                                                                               NoteCard
@@ -30,7 +30,6 @@ useDashboardSync   useDashboardGroups useHabitPace/Warnings  DashboardLayout    
 ### Key Capabilities
 - **User State Sync (`useDashboardSync`)**: Real-time synchronization of Firebase Auth and Firestore user profile data.
 - **Study Calendar (`StreakCalendar`)**: Monthly grid highlighting studied dates (`isStudied`) and milestone progress.
-- **Habit Pace Setting (`useDashboardHabitPace`)**: Onboarding modal allowing users to configure comfortable study paces.
 - **Onboarding Quests (`QuestCard`)**: Interactive 2-step guide helping newcomers join a group and post their first note.
 - **Note Search & Categorization (`useMyNotes`)**: Filters notes by volume/category and keyword search tokens.
 - **Weekly AI Reflection Letters (`useRecap`)**: Generates personalized weekly reflections using Gemini AI.

@@ -23,7 +23,6 @@ export const STORAGE_KEY_STUDY_MODE = 'preferred_study_mode';
 interface DashboardOverviewProps {
   t: (key: string, replacements?: Record<string, string | number>) => string;
   userData: UserData;
-  warnings: Array<{ name: string; hoursRemaining: number }>;
   todayPlan: { date: string; scripts: string[] } | null;
   getReadingPlanUrl: (script: string) => string | null;
   translateChapterField: (field: string) => string;
@@ -34,7 +33,6 @@ interface DashboardOverviewProps {
   setShowWelcomeStory: (show: boolean) => void;
   setShowEditProfileModal?: (show: boolean) => void;
   setNewNickname?: (name: string) => void;
-  kickDate?: string | null;
   hasActiveModal?: boolean;
   onGoToGroupChat?: () => void;
   onRejoinSuccess?: (groupId: string) => void;
@@ -44,7 +42,6 @@ interface DashboardOverviewProps {
 const DashboardOverview = ({
   t,
   userData,
-  warnings,
   todayPlan,
   getReadingPlanUrl,
   translateChapterField,
@@ -52,7 +49,6 @@ const DashboardOverview = ({
   hasGroups,
   setIsModalOpen,
   setShowWelcomeStory,
-  kickDate,
   hasActiveModal = false,
   onGoToGroupChat,
   onRejoinSuccess,
@@ -128,28 +124,15 @@ const DashboardOverview = ({
         </div>
       </div>
 
-      {warnings.length > 0 && (
-        <div className="warning-banner">
-          {warnings.map((warn, i) => (
-            <div key={i}>
-              {t('dashboard.inactivityWarning', { name: warn.name, hours: warn.hoursRemaining })}
-            </div>
-          ))}
-        </div>
-      )}
-
       <QuestCard 
         userData={userData} 
         t={t} 
-        setIsModalOpen={setIsModalOpen} 
         hasActiveModal={isAnyModalOpen} 
         onGoToGroupChat={onGoToGroupChat}
       />
 
       <TimeCapsuleCard
         userData={userData}
-        warnings={warnings}
-        setIsModalOpen={setIsModalOpen}
       />
 
       {/* Compute active onboarding state */}
@@ -334,10 +317,9 @@ const DashboardOverview = ({
         );
       })()}
 
-      <StreakCalendar 
-        studiedDates={userData.studiedDates} 
-        kickDate={kickDate}
-        t={t} 
+      <StreakCalendar
+        studiedDates={userData.studiedDates}
+        t={t}
         language={language}
       />
 

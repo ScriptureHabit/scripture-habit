@@ -74,7 +74,7 @@ describe('API App Configuration Integration', () => {
 
     it('should handle AppError correctly through auth error', async () => {
         // Hitting auth route with no token or invalid token throws an AppError (401 Unauthorized)
-        const res = await fetch(`${setup.baseUrl}/api/groups/update-kick-threshold`, {
+        const res = await fetch(`${setup.baseUrl}/api/groups/create-group`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -89,7 +89,7 @@ describe('API App Configuration Integration', () => {
     });
 
     it('should handle standard Error correctly through invalid JSON', async () => {
-        const res = await fetch(`${setup.baseUrl}/api/groups/update-kick-threshold`, {
+        const res = await fetch(`${setup.baseUrl}/api/groups/create-group`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -106,7 +106,7 @@ describe('API App Configuration Integration', () => {
     });
 
     it('should handle standard Error correctly through invalid JSON and capture request ID', async () => {
-        const res = await fetch(`${setup.baseUrl}/api/groups/update-kick-threshold`, {
+        const res = await fetch(`${setup.baseUrl}/api/groups/create-group`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

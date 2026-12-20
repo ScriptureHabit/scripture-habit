@@ -7,7 +7,6 @@ import { Message } from '../../../../../types/chat';
 describe('useMessageInput hook', () => {
   const mockT = vi.fn((key: string) => key);
   const mockTArray = vi.fn(() => ['Type a message']);
-  const mockUserData = { kickThreshold: 7 };
   const mockHandleSendMessage = vi.fn().mockResolvedValue(true);
   const mockScrollToBottom = vi.fn();
 
@@ -31,7 +30,6 @@ describe('useMessageInput hook', () => {
       useMessageInput(
         mockT,
         mockTArray,
-        mockUserData,
         mockHandleSendMessage,
         mockScrollToBottom
       )
@@ -73,7 +71,6 @@ describe('useMessageInput hook', () => {
       useMessageInput(
         mockT,
         mockTArray,
-        mockUserData,
         mockHandleSendMessage,
         mockScrollToBottom
       )

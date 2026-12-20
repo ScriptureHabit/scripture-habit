@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { enrichGroupUnity, calculateNearestKickDate } from './group-utils';
+import { enrichGroupUnity } from './group-utils';
 import { Group } from '../types/chat';
-import { UserData } from '../types/user';
 
 describe('Group Utils - enrichGroupUnity', () => {
   const mockGroup: Group = {
@@ -22,12 +21,10 @@ describe('Group Utils - enrichGroupUnity', () => {
     const result = enrichGroupUnity(mockGroup, [], 50, today);
     expect(result.unityPercentage).toBe(50);
   });
-
   it('should use calculated value when it matches the date and is > 0', () => {
     const result = enrichGroupUnity(mockGroup, [], undefined, today);
     expect(result.unityPercentage).toBe(50);
   });
-
   it('should return 0 when date mismatch occurs (Midnight Reset Case)', () => {
     const tomorrow = new Date('2024-04-19T05:00:00Z');
     const result = enrichGroupUnity(mockGroup, [], undefined, tomorrow);
@@ -71,76 +68,5 @@ describe('Group Utils - enrichGroupUnity', () => {
 
     const result = enrichGroupUnity(laggingGroup, [], undefined, today);
     expect(result.unityPercentage).toBe(100);
-  });
-});
-
-describe('Group Utils - calculateNearestKickDate', () => {
-  const mockUser: UserData = {
-    uid: 'u1',
-    kickThreshold: 3,
-    lastPostAt: '2024-05-10T10:00:00Z',
-  } as UserData;
-
-  it('should return null if no groups', () => {
-    expect(calculateNearestKickDate(mockUser, [])).toBeNull();
-  });
-
-  it('should calculate kick date based on user lastPostAt and default threshold', () => {
-    const groups: Group[] = [{
-      id: 'g1',
-      memberKickThresholds: {},
-    } as unknown as Group];
-    
-    // 2024-05-10 + 3 days = 2024-05-13
-    const result = calculateNearestKickDate(mockUser, groups);
-    expect(result).toBe('2024-05-13');
-  });
-
-  it('should respect group-specific threshold for member', () => {
-    const groups: Group[] = [{
-      id: 'g1',
-      memberKickThresholds: { 'u1': 5 },
-    } as unknown as Group];
-    
-    const result = calculateNearestKickDate(mockUser, groups);
-    expect(result).toBe('2024-05-15');
-  });
-
-  it('should respect group-specific threshold for member (highest priority)', () => {
-    const groups: Group[] = [{
-      id: 'g1',
-      memberKickThresholds: { 'u1': 7 }
-    } as unknown as Group];
-    
-    const result = calculateNearestKickDate(mockUser, groups);
-    expect(result).toBe('2024-05-17');
-  });
-
-  it('should pick the EARLIEST kick date across multiple groups', () => {
-    const groups: Group[] = [
-      { id: 'g1', memberKickThresholds: { 'u1': 5 } },
-      { id: 'g2', memberKickThresholds: { 'u1': 2 } }
-    ] as unknown as Group[];
-    
-    const result = calculateNearestKickDate(mockUser, groups);
-    expect(result).toBe('2024-05-12');
-  });
-
-  it('should ignore memberLastActive in kick date calculation (only note/study activity and join date count)', () => {
-    const userWithOldPost = { ...mockUser, lastPostAt: '2024-05-01T10:00:00Z' };
-    const groups: Group[] = [{
-      id: 'g1',
-      memberKickThresholds: { 'u1': 3 },
-      memberLastActive: { 'u1': '2024-05-10T10:00:00Z' }
-    } as unknown as Group];
-    
-    const result = calculateNearestKickDate(userWithOldPost, groups);
-    expect(result).toBe('2024-05-04');
-  });
-
-  it('should return null if user has no activity timestamps', () => {
-    const inactiveUser = { uid: 'u1' } as UserData;
-    const groups: Group[] = [{ id: 'g1' } as Group];
-    expect(calculateNearestKickDate(inactiveUser, groups)).toBeNull();
   });
 });

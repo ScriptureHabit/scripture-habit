@@ -21,8 +21,7 @@ describe('Groups Route Additional Integration Tests', () => {
             nickname: 'Owner User',
             emailVerified: true,
             groupIds: [ACTIVE_GROUP_ID, GHOST_GROUP_ID],
-            groupId: ACTIVE_GROUP_ID,
-            kickThreshold: 3
+            groupId: ACTIVE_GROUP_ID
         });
 
         await db.collection('users').doc(MEMBER_ID).set({
@@ -30,8 +29,7 @@ describe('Groups Route Additional Integration Tests', () => {
             nickname: 'Member User',
             emailVerified: true,
             groupIds: [ACTIVE_GROUP_ID],
-            groupId: ACTIVE_GROUP_ID,
-            kickThreshold: 3
+            groupId: ACTIVE_GROUP_ID
         });
 
         // Setup active group document (exist)
@@ -192,67 +190,6 @@ describe('Groups Route Additional Integration Tests', () => {
                 groupIds: [ACTIVE_GROUP_ID],
                 groupId: ACTIVE_GROUP_ID
             });
-        });
-    });
-
-    describe('POST /update-kick-threshold', () => {
-        it('should return 400 for validation errors', async () => {
-            setup.mockAuth(OWNER_ID);
-            const res = await fetch(`${setup.baseUrl}/api/groups/update-kick-threshold`, {
-                method: 'POST',
-                headers: { 
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer token-${OWNER_ID}`
-                },
-                body: JSON.stringify({
-                    threshold: 'invalid_string'
-                })
-            });
-            expect(res.status).toBe(400);
-        });
-
-        it('should return 404 if user not found in DB', async () => {
-            setup.mockAuth('NON_EXISTENT_UID');
-            const res = await fetch(`${setup.baseUrl}/api/groups/update-kick-threshold`, {
-                method: 'POST',
-                headers: { 
-                    'Content-Type': 'application/json',
-                    'Authorization': 'Bearer token'
-                },
-                body: JSON.stringify({
-                    threshold: 5
-                })
-            });
-            expect(res.status).toBe(404);
-            const data = await res.json();
-            expect(data.error).toBe('User not found');
-        });
-
-        it('should successfully update kick threshold', async () => {
-            setup.mockAuth(OWNER_ID);
-            const res = await fetch(`${setup.baseUrl}/api/groups/update-kick-threshold`, {
-                method: 'POST',
-                headers: { 
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer token-${OWNER_ID}`
-                },
-                body: JSON.stringify({
-                    threshold: 5
-                })
-            });
-
-            expect(res.status).toBe(200);
-            const data = await res.json();
-            expect(data.success).toBe(true);
-            expect(data.cleanedUpGroups).toEqual([]);
-
-            // Verify kickThreshold was updated in user doc
-            const userSnap = await db.collection('users').doc(OWNER_ID).get();
-            expect(userSnap.data()?.kickThreshold).toBe(5);
-
-            // Verify members subcollection got the updated threshold
-            const subMemberSnap = await db.collection('groups').doc(ACTIVE_GROUP_ID).collection('members').doc(OWNER_ID).get();
-            expect(subMemberSnap.data()?.kickThreshold).toBe(5);
         });
     });
 

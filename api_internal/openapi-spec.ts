@@ -819,20 +819,6 @@ const openapiSpec = {
         }
       }
     },
-    "/api/cron/check-inactive-users": {
-      "all": {
-        "tags": ["Cron & Maintenance"],
-        "summary": "Check Inactive Users",
-        "description": "Evaluates member inactivity thresholds and automatically removes inactive members if threshold is breached.",
-        "security": [
-          { "cronSecret": [] }
-        ],
-        "responses": {
-          "200": { "description": "Inactivity check complete" },
-          "401": { "description": "Unauthorized" }
-        }
-      }
-    },
     "/api/groups/reset-unity-if-midnight": {
       "post": {
         "tags": ["Cron & Maintenance"],

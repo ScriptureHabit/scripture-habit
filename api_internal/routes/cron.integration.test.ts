@@ -2,7 +2,6 @@
 import { describe, it, expect, beforeAll, afterAll, beforeEach, afterEach, vi } from 'vitest';
 import { db, admin } from '../lib/firebase-admin.js';
 import { TestSetup } from '../test-setup.js';
-import { InactivityService } from '../services/inactivity-service.js';
 
 const CRON_SECRET = 'test-cron-secret-xyz';
 
@@ -23,7 +22,6 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)('Cron Routes Integration',
         process.env.CRON_SECRET = CRON_SECRET;
         await setup.start();
 
-        // Minimal user + group for test-inactive-check
         const now = admin.firestore.Timestamp.now();
         await db.collection('users').doc(CRON_USER).set({
             nickname: 'CronUser',
@@ -51,13 +49,11 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)('Cron Routes Integration',
             isPublic: false,
             isPrivate: true,
             lastMessageAt: now,
-            lastInactivityCheckedAt: now,
             createdAt: now
         });
-        // Add member docs for test-inactive-check
         const past = admin.firestore.Timestamp.fromMillis(Date.now() - 2 * 24 * 60 * 60 * 1000);
         await db.collection('groups').doc(CRON_GROUP).collection('members').doc(CRON_USER).set({
-            joinedAt: past, lastActiveAt: now, kickThreshold: 3
+            joinedAt: past, lastActiveAt: now
         });
         // CRON_USER2 — ghost: in members array but NO member doc (for ghost coverage)
     });
@@ -83,132 +79,20 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)('Cron Routes Integration',
 
     describe('verifyCronSecret middleware', () => {
         it('should return 401 with no Authorization header', async () => {
-            const res = await fetch(`${setup.baseUrl}/api/cron/check-inactive-users`, {
+            const res = await fetch(`${setup.baseUrl}/api/cron/sync-user-stats`, {
                 method: 'POST'
             });
             expect(res.status).toBe(401);
         });
 
         it('should return 401 with wrong secret', async () => {
-            const res = await fetch(`${setup.baseUrl}/api/cron/check-inactive-users`, {
+            const res = await fetch(`${setup.baseUrl}/api/cron/sync-user-stats`, {
                 method: 'POST',
                 headers: { Authorization: 'Bearer wrong-secret' }
             });
             expect(res.status).toBe(401);
         });
     });
-
-    // ─── /check-inactive-users ───────────────────────────────────────────────
-
-    describe('POST /check-inactive-users', () => {
-        it('should run inactivity check and return stats', async () => {
-            vi.spyOn(InactivityService, 'batchCheckInactivity').mockResolvedValue({
-                processedGroups: 5,
-                removedUsers: 1,
-                initializedTracking: 0,
-                transferredOwnerships: 0,
-                deletedGroups: 0
-            });
-
-            const res = await fetch(`${setup.baseUrl}/api/cron/check-inactive-users`, {
-                method: 'POST',
-                headers: cronHeaders
-            });
-            expect(res.status).toBe(200);
-            const data = await res.json();
-            expect(data.message).toBe('Inactivity check complete.');
-            expect(data.stats.processedGroups).toBe(5);
-        });
-
-        it('should return 500 when InactivityService throws', async () => {
-            vi.spyOn(InactivityService, 'batchCheckInactivity').mockRejectedValue(
-                new Error('DB exploded')
-            );
-
-            const res = await fetch(`${setup.baseUrl}/api/cron/check-inactive-users`, {
-                method: 'POST',
-                headers: cronHeaders
-            });
-            expect(res.status).toBe(500);
-            const text = await res.text();
-            expect(text).toContain('DB exploded');
-        });
-    });
-
-    // ─── /test-inactive-check/:groupId ───────────────────────────────────────
-
-    describe('GET /test-inactive-check/:groupId', () => {
-        it('should return 404 for non-existent group', async () => {
-            const res = await fetch(`${setup.baseUrl}/api/cron/test-inactive-check/DOES_NOT_EXIST`, {
-                headers: cronHeaders
-            });
-            expect(res.status).toBe(404);
-        });
-
-        it('should return a report for an existing group (active + ghost member)', async () => {
-            const res = await fetch(`${setup.baseUrl}/api/cron/test-inactive-check/${CRON_GROUP}`, {
-                headers: cronHeaders
-            });
-            expect(res.status).toBe(200);
-            const data = await res.json();
-            expect(data.groupId).toBe(CRON_GROUP);
-            expect(data.totalMembers).toBe(2);
-            expect(Array.isArray(data.members)).toBe(true);
-            // Should have processed CRON_USER (from subcollection) + CRON_USER2 (ghost)
-            const ghost = data.members.find((m: { memberId: string }) => m.memberId === CRON_USER2);
-            expect(ghost).toBeDefined();
-            expect(ghost.status).toContain('GHOST');
-        });
-
-        it('should handle member with needs_initialization status', async () => {
-            // needs_initialization requires: no joinedAt, but has createTime or lastActiveAt
-            // (if both are absent it's treated as 'ghost'/inactive instead)
-            const GHOST_GRP = 'CRON_GHOST_GRP_' + Date.now();
-            const GHOST_USR = 'CRON_GHOST_USR_' + Date.now();
-            const now = admin.firestore.Timestamp.now();
-
-            await db.collection('groups').doc(GHOST_GRP).set({
-                name: 'Ghost Group',
-                ownerUserId: GHOST_USR,
-                members: [GHOST_USR],
-                membersCount: 1,
-                pace: 7,
-                lastInactivityCheckedAt: now,
-                createdAt: now
-            });
-            // No joinedAt + has createTime => needs_initialization (not ghost)
-            await db.collection('groups').doc(GHOST_GRP).collection('members').doc(GHOST_USR).set({
-                createTime: now,  // provides createTime but no joinedAt => needs_initialization
-                kickThreshold: 3
-            });
-
-            const res = await fetch(`${setup.baseUrl}/api/cron/test-inactive-check/${GHOST_GRP}`, {
-                headers: cronHeaders
-            });
-            expect(res.status).toBe(200);
-            const data = await res.json();
-            const member = data.members.find((m: { memberId: string }) => m.memberId === GHOST_USR);
-            expect(member).toBeDefined();
-            expect(member.action).toContain('initialize');
-
-            await db.recursiveDelete(db.collection('groups').doc(GHOST_GRP)).catch(() => {});
-        });
-
-        it('should return 500 on Firestore error', async () => {
-            const spy = vi.spyOn(db, 'collection').mockImplementation(() => {
-                throw new Error('Firestore down');
-            });
-
-            const res = await fetch(`${setup.baseUrl}/api/cron/test-inactive-check/ANY`, {
-                headers: cronHeaders
-            });
-            expect(res.status).toBe(500);
-            spy.mockRestore();
-        });
-    });
-
-
-
 
 
     // ─── /sync-user-stats ────────────────────────────────────────────────────

@@ -1025,52 +1025,6 @@
   text-decoration: underline;
 }
 
-/* Auto-Kick Setup Layout */
-.auto-kick-init-title-styled {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-.auto-kick-init-desc-styled {
-  color: var(--gray);
-  line-height: 1.6;
-  white-space: pre-line;
-}
-
-.auto-kick-grid-options-styled {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 1.5rem;
-}
-
-.auto-kick-day-option-styled {
-  padding: 15px;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.auto-kick-day-option-styled.selected {
-  border: 2px solid var(--pink);
-  background: #ffe0e3;
-}
-
-.auto-kick-day-option-styled.unselected {
-  border: 1px solid #ddd;
-  background: #fff0f3;
-}
-
-.auto-kick-selected-subtext-styled {
-  margin-top: 1.25rem;
-  font-size: 0.98rem;
-  font-weight: 600;
-  color: #334155;
-  text-align: center;
-}
-
 /* Utility Classes */
 .mt-1 { margin-top: 1rem; }
 .mt-2 { margin-top: 2rem; }

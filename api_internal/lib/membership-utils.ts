@@ -44,7 +44,6 @@ export function getGroupUpdatesForMultipleRemovals(
         groupUpdate[`memberJoinedAt.${uid}`] = admin.firestore.FieldValue.delete();
         groupUpdate[`memberLastActive.${uid}`] = admin.firestore.FieldValue.delete();
         groupUpdate[`memberLastReadAt.${uid}`] = admin.firestore.FieldValue.delete();
-        groupUpdate[`memberKickThresholds.${uid}`] = admin.firestore.FieldValue.delete();
     }
 
     const members = (groupData.members || []) as string[];

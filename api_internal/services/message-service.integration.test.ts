@@ -30,7 +30,6 @@ describe.skipIf(!process.env.FIRESTORE_EMULATOR_HOST)('MessageService Integratio
             name: 'Test Group',
             members: [TEST_UID],
             timeZone: 'Asia/Tokyo',
-            lastInactivityCheckedAt: admin.firestore.Timestamp.now()
         });
         
         // Also setup member subcollection

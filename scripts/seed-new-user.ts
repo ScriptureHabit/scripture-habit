@@ -138,7 +138,6 @@ async function seedNewUser() {
         createdAt: now,
         hasCompletedOnboarding: false, // Fresh onboarding experience
         hasSeenWelcomeStory: false,
-        hasSetKickThreshold: false,
         hasSeenTour: false
     });
 

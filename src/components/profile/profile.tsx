@@ -5,10 +5,9 @@ import { LANGUAGES } from '../../config/languages';
 import { useSettings } from '../../context/settings-context';
 import { auth, getFirebaseStorage } from '../../firebase';
 import { useNavigate } from 'react-router-dom';
-import { UilSignOutAlt, UilCamera, UilCalendarAlt, UilVolumeUp } from '@iconscout/react-unicons';
+import { UilSignOutAlt, UilCamera, UilVolumeUp } from '@iconscout/react-unicons';
 import { toast } from 'react-toastify';
 import Button from '../button/button';
-import { DEFAULT_KICK_THRESHOLD } from '../../constants';
 import { requestNotificationPermission, disableNotifications } from '../../utils/notification-helper';
 import { UserData } from '../../types/user';
 import apiClient from '../../utils/api-client';
@@ -41,7 +40,6 @@ const Profile = ({ userData, stats }: ProfileProps) => {
     const [ward, setWard] = useState(() => userData?.ward || '');
     const [bio, setBio] = useState(() => userData?.bio || '');
     const [photoURL, setPhotoURL] = useState(() => userData?.photoURL || '');
-    const [localKickThreshold, setLocalKickThreshold] = useState<number | undefined>(() => userData?.kickThreshold);
     const [isSaving, setIsSaving] = useState(false);
     const [showSignOutModal, setShowSignOutModal] = useState(false);
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -107,7 +105,6 @@ const Profile = ({ userData, stats }: ProfileProps) => {
         if (userData.ward) setWard(userData.ward);
         if (userData.bio) setBio(userData.bio);
         if (userData.photoURL) setPhotoURL(userData.photoURL);
-        if (userData.kickThreshold !== undefined) setLocalKickThreshold(userData.kickThreshold);
     }
 
     useEffect(() => {
@@ -616,42 +613,6 @@ const Profile = ({ userData, stats }: ProfileProps) => {
                     >
                         <span>{t('profile.sound.off')}</span>
                     </div>
-                </div>
-            </div>
-
-            <div className="profile-section">
-                <div className="habit-pace-header">
-                    <UilCalendarAlt size="20" color="var(--pink)" />
-                    <h2>{t('groupChat.habitPaceProfileTitle', { nickname: userData?.nickname || '' })}</h2>
-                </div>
-                <p className="section-desc-small">
-                    {t('groupChat.habitPaceProfileDesc', { days: userData?.kickThreshold || DEFAULT_KICK_THRESHOLD })}
-                </p>
-                <div className="font-size-options habit-pace-grid">
-                    {[3, 4, 5, 6, 7].map(days => (
-                        <div
-                            key={days}
-                            className={`font-option habit-pace-option ${localKickThreshold === days ? 'active' : ''}`}
-                            onClick={async () => {
-                                if (localKickThreshold === days) return;
-                                const prevThreshold = localKickThreshold;
-                                // 楽観的UI：即座にハイライトを更新する
-                                setLocalKickThreshold(days);
-                                try {
-                                    await apiClient.post('/api/groups/update-kick-threshold', { threshold: days });
-                                    toast.success(t('groupChat.autoKickSuccess'));
-                                } catch (err: unknown) {
-                                    console.error("Error updating pace:", err);
-                                    // 失敗時は元の値に戻す
-                                    setLocalKickThreshold(prevThreshold);
-                                    toast.error(t('profile.errorUpdate') || "Error updating pace");
-                                }
-                            }}
-                        >
-                            <span className="habit-pace-days">{days}</span>
-                            <span className="habit-pace-label">{t('dashboard.days')}</span>
-                        </div>
-                    ))}
                 </div>
             </div>
 

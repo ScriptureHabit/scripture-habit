@@ -1,4 +1,4 @@
-export default {
+﻿export default {
     "milestone": {
         "title": "{days}日達成！",
         "label": "学びの記録",
@@ -52,8 +52,6 @@ export default {
         "writeLetterBtn": "手紙を書く",
         "cardSealedTitle": "Day {days}のタイムカプセル封印中",
         "cardSealedDesc": "現在 {current}日 / あと {remaining}日で開封されます",
-        "cardSosTitle": "サボりそうなあなたへ：過去の自分からの言葉",
-        "postNowBtn": "今すぐ投稿する",
         "cardSealedBadgeRemaining": "あと {remaining}日",
         "cardSealedBadgeOpeningSoon": "開封間近！",
         "toMyselfTitle": "Day {days}の自分へ"
@@ -264,7 +262,6 @@ export default {
             "enable": "通知をオンにする",
             "later": "また今度"
         },
-        "inactivityWarning": "⚠️ 【警告】{name} で学習が確認できません。あと {hours} 時間以内にノートを投稿しないと自動退出になります！",
         "studied": "学習済み",
         "notStudied": "未学習",
         "kickLimit": "退出リミット"
@@ -488,9 +485,7 @@ export default {
         "activeDaysAgo": "{days}日前に活動",
         "activeMonthsAgo": "{months}ヶ月以上前に活動",
         "noActivity": "活動記録なし",
-        "inactivityPolicyBanner": "⚠️ {days}日間グループにノートを投稿しないと、このグループから自動的に退出します。",
         "placeholderShare": "今日も学んだことを共有しましょう！",
-        "placeholderInactivity": "⚠️ {days}日間ノートを投稿しないと自動退室になってしまいます",
         "placeholderEncourage": "あなたの考えをグループで分かち合いましょう",
         "welcomeGuideButton": "了解しました！",
         "unityAnnouncement": "☀️ **まさに日の栄えの輝きです！** ☀️\n\n**メンバー全員が学びを共有しました！**",
@@ -533,15 +528,7 @@ export default {
         "cheerConfirmMessage": "{nickname}さんにエールを送りますか？",
         "cheerConfirmButton": "エールを送る",
         "cheerSent": "エールを送りました！",
-        "autoKickConfirmTitle": "目標の確認",
-        "autoKickSuccess": "目標を設定しました！一緒に頑張りましょう。",
-        "autoKickInitTitle": "目標を決めよう！",
-        "autoKickInitDesc": "Scripture Habitには三日坊主を避けるための「自動退出ルール」があります。\n自分の目標を決めましょう！（最初は7日に一度を目標にすることを勧めます）",
-        "autoKickSelectedSubtext": "{days}日に一度は聖典学習をする",
         "next": "次へ",
-        "habitPaceProfileTitle": "{nickname}の目標",
-        "habitPaceLetsTryTogether": "一緒にがんばろう！",
-        "habitPaceProfileDesc": "{days}日に1回以上投稿して継続しましょう。",
         "aiGroupDefaultGroupName": "スクハビAI",
         "aiGroupDefaultGroupDesc": "スクハビAIと1対1で聖典を学ぶ専用グループ",
         "aiGroupWelcomeMessage": "スクハビAIグループへようこそ！毎日一緒に聖典を学び、気づきをシェアしましょう。応援しています！📖✨\n※AIは毎日ノートを投稿しますが、{nickname}さんへの直接返信は現段階ではできません。ご了承ください。",
@@ -783,8 +770,6 @@ export default {
         "note_posted_title": "📖 聖典学習",
         "note_posted_body": "{nickname}さんがノートを投稿しました！✨",
         "kick_title": "自動退出のお知らせ",
-        "kick_body": "⚠️ グループ『{groupName}』から自動退出となりました。一定期間学習が確認されなかったため、ルールに基づき退出となりました。またいつでも戻ってきてくださいね！お待ちしています💪",
-        "members_removed": "👋 **{count}名**が活動休止のため退室しました。",
         "member_leave_message": "👋 **{nickname}**さんがグループを退室しました。",
         "member_kick_message": "🚫 **{nickname}**さんがグループから削除されました。",
         "group_created_welcome": "🎨 **{nickname}**さんがグループを作成しました！ようこそ！",
@@ -828,9 +813,6 @@ export default {
         "page3Step2": "2. お互いに学んだことを共有する(教化)",
         "page3Step3": "3. AIによる一週間のレポート作成(振り返り)",
         "page3ContentSuffix": "をすることで、{username}さんにとってよりよい聖典学習の習慣化をサポートします。",
-        "page3RuleTitle": "習慣化のために",
-        "page3RuleContent1": "習慣化のために、<strong style='color: #E53E3E;'>3〜7日に1度は学びをシェアする</strong>という約束があります。",
-        "page3RuleContent2": "3〜7日間投稿がないと自動的にお休み（退出）となりますが、再び同じグループに入り直すことも可能です。",
         "page4Title": "教義と聖約50:22",
         "page4Quote": "\"それ故、説く者と受ける者は互いに理解し合い、両者ともに教化されて、共に喜ぶのである。\" - イエス・キリスト",
         "page4Content": "このアプリを通して喜びを感じられたら嬉しいです。",

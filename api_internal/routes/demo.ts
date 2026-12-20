@@ -73,8 +73,6 @@ router.post('/initialize', authenticate, demoInitLimiter, verifyAppCheck, async 
             createdAt: admin.firestore.Timestamp.fromMillis(now - 999 * 24 * 60 * 60 * 1000),
             lastActiveAt: currentTimestamp,
             lastPostAt: oneDayAgoTimestamp,
-            kickThreshold: 7,
-            hasSetKickThreshold: true,
             expireAt: getDemoExpireAt()
         };
         batch.set(userRef, userData, { merge: true });
@@ -152,7 +150,6 @@ router.post('/initialize', authenticate, demoInitLimiter, verifyAppCheck, async 
         batch.set(userMemberRef, {
             joinedAt: currentTimestamp,
             lastActiveAt: currentTimestamp,
-            kickThreshold: 7
         });
 
         // 3. Messages inside the Public Demo Group

@@ -1,4 +1,4 @@
-export default {
+﻿export default {
     "milestone": {
         "title": "{days}일 달성!",
         "label": "학습 기록",
@@ -52,8 +52,6 @@ export default {
         "writeLetterBtn": "편지 쓰기",
         "cardSealedTitle": "Day {days} 타임캡슐 봉인 중",
         "cardSealedDesc": "현재 {current}일 / {remaining}일 후 개봉됩니다",
-        "cardSosTitle": "과거의 내가 전하는 한마디",
-        "postNowBtn": "지금 노트 작성하기",
         "cardSealedBadgeRemaining": "앞으로 {remaining}일",
         "cardSealedBadgeOpeningSoon": "개봉 임박!",
         "toMyselfTitle": "Day {days}의 나에게"
@@ -264,7 +262,6 @@ export default {
             "enable": "알림 켜기",
             "later": "나중에"
         },
-        "inactivityWarning": "⚠️ {name}: 학습이 확인되지 않았습니다. 노트를 게시하지 않으면 {hours}시간 후에 자동으로 퇴장 처리됩니다!",
         "studied": "학습 완료",
         "notStudied": "학습 미완료",
         "kickLimit": "Exit Limit"
@@ -488,9 +485,7 @@ export default {
         "activeDaysAgo": "{days}일 전 활동",
         "activeMonthsAgo": "{months}개월 전 활동",
         "noActivity": "최근 활동 없음",
-        "inactivityPolicyBanner": "⚠️ {days}일 동안 이 그룹에 노트나 메시지를 게시하지 않으면 자동으로 삭제됩니다.",
         "placeholderShare": "오늘 배운 내용을 공유해 보세요!",
-        "placeholderInactivity": "⚠️ {days}일 동안 활동이 없으면 자동 삭제됩니다.",
         "placeholderEncourage": "그룹과 생각을 공유하세요.",
         "welcomeGuideButton": "알겠습니다!",
         "unityAnnouncement": "☀️ **정확히 해의 왕국의 영광입니다!** ☀️\n\n**모든 회원이 오늘 학습을 공유했습니다!**",
@@ -533,15 +528,7 @@ export default {
         "cheerConfirmMessage": "{nickname}님에게 응원을 보내시겠습니까?",
         "cheerConfirmButton": "응원 보내기",
         "cheerSent": "응원을 보냈습니다!",
-        "autoKickConfirmTitle": "목표 확인",
-        "autoKickSuccess": "학습 주기가 설정되었습니다! 함께 습관을 만들어 봅시다.",
-        "autoKickInitTitle": "목표를 정해봐요!",
-        "autoKickInitDesc": "Scripture Habit에는 작심삼일을 방지하기 위한 '자동 퇴장 규칙'이 있습니다.\n자신의 목표를 정해보세요. (자신이 없다면 처음에는 7일에 한 번 게시하는 것을 목표로 삼는 것을 추천합니다.)",
-        "autoKickSelectedSubtext": "최소 {days}일에 한 번은 성구 공부하기",
         "next": "다음",
-        "habitPaceProfileTitle": "{nickname}의 목표",
-        "habitPaceLetsTryTogether": "함께 힘내자!",
-        "habitPaceProfileDesc": "활동을 유지하려면 {days}일마다 게시하세요.",
         "aiGroupDefaultGroupName": "스크립처 해빗 AI",
         "aiGroupDefaultGroupDesc": "Scripture Habit AI와 1대1로 성경을 공부하는 전용 그룹",
         "aiGroupWelcomeMessage": "Scripture Habit AI 그룹에 오신 것을 환영합니다! 매일 함께 성경을 공부하고 깨달음을 나눠봐요. 응원합니다! 📖✨\n※Scripture Habit AI는 매일 노트를 게시하지만, {nickname}님께 직접 답장은 현재 지원되지 않습니다. 양해 부탁드립니다.",
@@ -783,8 +770,6 @@ export default {
         "note_posted_title": "📖 경전 공부",
         "note_posted_body": "{nickname}님이 노트를 게시했습니다! ✨",
         "kick_title": "활동 업데이트",
-        "kick_body": "⚠️ 활동이 없어서 '{groupName}'에서 퇴장되셨습니다. 준비가 되시면 언제든지 다시 돌아오세요! 💪",
-        "members_removed": "👋 **{count}명**이 비활동으로 인해 퇴장되었습니다.",
         "member_leave_message": "👋 **{nickname}**님이 그룹을 떠났습니다.",
         "member_kick_message": "🚫 **{nickname}**님이 그룹에서 제거되었습니다.",
         "group_created_welcome": "🎨 **{nickname}**님이 그룹을 생성했습니다! 환영합니다!",
@@ -828,9 +813,6 @@ export default {
         "page3Step2": "2. 배운 것을 나누십시오 (교화)",
         "page3Step3": "3. 주간 AI 보고서 (반성)",
         "page3ContentSuffix": " {username}님의 더 나은 경전 공부 습관을 지원합니다.",
-        "page3RuleTitle": "습관 형성을 위해",
-        "page3RuleContent1": "습관 형성을 위해, <strong style='color: #E53E3E;'>3〜7일에 한 번은 배운 내용을 공유한다</strong>는 약속이 있습니다.",
-        "page3RuleContent2": "3〜7일 동안 게시물이 없으면 자동으로 휴식(탈퇴) 처리가 되지만, 언제든지 같은 그룹에 다시 가입할 수 있습니다.",
         "page4Title": "교리와 성약 50:22",
         "page4Quote": "\"그런즉 전도하는 자와 받는 자는 서로를 이해하고 둘 다 교화되며, 함께 기뻐하느니라.\" - 예수 그리스도",
         "page4Content": "이 성구 말씀처럼 이 앱을 통해 기쁨을 느끼실 수 있다면 정말 행복하겠습니다. 그것이 개발자의 기쁨입니다.",

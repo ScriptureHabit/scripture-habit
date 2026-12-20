@@ -17,9 +17,7 @@ vi.mock('../../../../hooks/use-language', () => ({
       if (key === 'timeCapsule.cardSealedTitle') return `Day ${replacements?.days}のタイムカプセル封印中`;
       if (key === 'timeCapsule.cardSealedBadgeRemaining') return `あと ${replacements?.remaining}日`;
       if (key === 'timeCapsule.cardSealedBadgeOpeningSoon') return '開封間近！';
-      if (key === 'timeCapsule.cardSosTitle') return 'サボりそうなあなたへ：過去の自分からの言葉';
       if (key === 'timeCapsule.writeLetterBtn') return '手紙を書く';
-      if (key === 'timeCapsule.postNowBtn') return '今すぐ投稿する';
       return key;
     }
   })
@@ -124,7 +122,7 @@ describe('TimeCapsuleCard', () => {
       activeSosMessage: 'SOS message'
     });
 
-    render(<TimeCapsuleCard userData={mockUserData} warnings={[]} />);
+    render(<TimeCapsuleCard userData={mockUserData} />);
 
     expect(screen.getByTestId('time-capsule-sealed-card')).toBeTruthy();
     expect(screen.getByText('Day 10のタイムカプセル封印中')).toBeTruthy();
@@ -151,7 +149,7 @@ describe('TimeCapsuleCard', () => {
     });
 
     const { container, rerender } = render(
-      <TimeCapsuleCard userData={{ ...mockUserData, daysStudiedCount: 275 }} warnings={[]} />
+      <TimeCapsuleCard userData={{ ...mockUserData, daysStudiedCount: 275 }} />
     );
 
     // At Day 275 (start of 275->300 interval, 25 days remaining), progress should be 0%
@@ -161,31 +159,9 @@ describe('TimeCapsuleCard', () => {
 
     // After studying 10 more days (Day 285, 15 days remaining), progress should be (10 / 25) = 40%
     rerender(
-      <TimeCapsuleCard userData={{ ...mockUserData, daysStudiedCount: 285 }} warnings={[]} />
+      <TimeCapsuleCard userData={{ ...mockUserData, daysStudiedCount: 285 }} />
     );
     expect(progressBarFill.style.width).toBe('40%');
   });
 
-  it('renders SOS crisis card when warnings exist and activeSosMessage is available', () => {
-    mockUseTimeCapsule.mockReturnValue({
-      sealedCapsule: {
-        id: 'capsule_10',
-        targetDays: 10,
-        isUnlocked: false
-      },
-      nextTargetDays: 10,
-      activeSosMessage: '初心を思い出して！'
-    });
-
-    render(
-      <TimeCapsuleCard
-        userData={mockUserData}
-        warnings={[{ name: 'TestGroup', hoursRemaining: 5 }]}
-      />
-    );
-
-    expect(screen.getByTestId('time-capsule-sos-card')).toBeTruthy();
-    expect(screen.getByText('"初心を思い出して！"')).toBeTruthy();
-    expect(screen.getByText('サボりそうなあなたへ：過去の自分からの言葉')).toBeTruthy();
-  });
 });

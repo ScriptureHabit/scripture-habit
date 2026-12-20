@@ -1,4 +1,4 @@
-export default {
+﻿export default {
     "milestone": {
         "title": "{days} Araw na Nakamit!",
         "label": "Tala ng Pag-aaral",
@@ -52,8 +52,6 @@ export default {
         "writeLetterBtn": "Sumulat ng Liham",
         "cardSealedTitle": "Nakasara ang Time Capsule para sa Araw {days}",
         "cardSealedDesc": "Kasalukuyang Araw {current} / Mabubuksan sa {remaining} araw",
-        "cardSosTitle": "Mga Salita mula sa Iyong Nakaraan",
-        "postNowBtn": "Mag-post ng Tala Ngayon",
         "cardSealedBadgeRemaining": "{remaining} araw ang natitira",
         "cardSealedBadgeOpeningSoon": "Malapit nang Buksan!",
         "toMyselfTitle": "Para sa aking sarili sa Araw {days}"
@@ -264,7 +262,6 @@ export default {
             "enable": "I-enable ang Notifications",
             "later": "Mamaya na"
         },
-        "inactivityWarning": "⚠️ {name}: Walang nakitang aktibidad. Awtomatiko kang aalisin sa loob ng {hours} (na) oras kung hindi ka mag-post ng tala!",
         "studied": "Nag-aral",
         "notStudied": "Hindi nag-aral",
         "kickLimit": "Limitasyon sa Pag-alis"
@@ -488,9 +485,7 @@ export default {
         "activeDaysAgo": "Aktibo {days} araw ang nakalipas",
         "activeMonthsAgo": "Aktibo {months} buwan ang nakalipas",
         "noActivity": "Walang kamakailang aktibidad",
-        "inactivityPolicyBanner": "⚠️ Kung hindi ka mag-post ng note o mensahe sa grupong ito sa loob ng {days} araw, awtomatiko kang aalisin.",
         "placeholderShare": "Ibahagi natin ang iyong natutunan ngayong araw!",
-        "placeholderInactivity": "⚠️ Ang kawalan ng aktibidad sa loob ng {days} araw ay hahantong sa awtomatikong pagtanggal.",
         "placeholderEncourage": "Ibahagi ang iyong mga saloobin sa grupo.",
         "welcomeGuideButton": "Nakuha ko!",
         "unityAnnouncement": "☀️ **Eksaktong Kaluwalhatian ng Kahariang Selestiyal!** ☀️\n\n**Nagbahagi na ang lahat ng miyembro ng kanilang natutunan!**",
@@ -533,15 +528,7 @@ export default {
         "cheerConfirmMessage": "Gusto mo bang magpadala ng cheer kay {nickname}?",
         "cheerConfirmButton": "Magpadala ng Cheer",
         "cheerSent": "Naipadala na ang cheer!",
-        "autoKickConfirmTitle": "Kumpirmahin ang lyong Layunin",
-        "autoKickSuccess": "Naka-set na ang habit pace! Sabay tayong bumuo ng gawi na ito.",
-        "autoKickInitTitle": "Itakda ang Iyong Layunin!",
-        "autoKickInitDesc": "Ang Scripture Habit ay may 'awtomatikong pag-alis na tuntunin' upang maiwasan ang pagsuko.\nPumili ng iyong personal na layunin sa ibaba. (Kung hindi sigurado, inirerekomenda naming magsimula sa minsan bawat 7 araw.)",
-        "autoKickSelectedSubtext": "Mag-aral ng banal na kasulatan nang hindi bababa sa isang beses bawat {days} araw",
         "next": "Susunod",
-        "habitPaceProfileTitle": "Layunin ni {nickname}",
-        "habitPaceLetsTryTogether": "Sama-sama nating gawin ito!",
-        "habitPaceProfileDesc": "Mag-post tuwing {days} araw upang manatiling aktibo.",
         "aiGroupDefaultGroupName": "Scripture Habit AI",
         "aiGroupDefaultGroupDesc": "1-on-1 Group para sa pag-aaral ng kasulatan kasama ang AI",
         "aiGroupWelcomeMessage": "Maligayang pagdating sa AI Group! Mag-aral tayo ng mga kasulatan at magbahagi ng natutunan araw-araw. Sumusuporta kami sa iyo! 📖✨\n*Tandaan: Nagpo-post ang AI ng araw-araw na note, ngunit ang direktang pagtugon kay {nickname} ay hindi pa suportado sa yugtong ito.",
@@ -783,8 +770,6 @@ export default {
         "note_posted_title": "📖 Pag-aaral ng Kasulatan",
         "note_posted_body": "Nag-post si {nickname} ng note! ✨",
         "kick_title": "Update sa Aktibidad",
-        "kick_body": "⚠️ Naalis ka sa '{groupName}' dahil sa hindi pagiging aktibo. Masaya kaming makita kang muli kapag handa ka na! 💪",
-        "members_removed": "👋 **{count} miyembro** ang inalis dahil sa hindi pagiging aktibo.",
         "member_leave_message": "👋 **{nickname}** ay umalis sa grupo.",
         "member_kick_message": "🚫 **{nickname}** ay tinanggal sa grupo.",
         "group_created_welcome": "🎨 Nilikha ni **{nickname}** ang grupo! Maligayang pagdating!",
@@ -828,9 +813,6 @@ export default {
         "page3Step2": "2. Ibahagi ang iyong natutunan (Pagpapatibay)",
         "page3Step3": "3. Lingguhang ulat ng AI (Pagninilay)",
         "page3ContentSuffix": " sinusuportahan namin ang mas mahusay na ugali ng pag-aaral ng {username} ng mga banal na kasulatan.",
-        "page3RuleTitle": "Para sa Pagbuo ng Gawi",
-        "page3RuleContent1": "Upang bumuo ng gawi, mayroong pangako na <strong style='color: #E53E3E;'>ibahagi ang iyong natutunan nang hindi bababa sa isang beses bawat 3〜7 araw.</strong>",
-        "page3RuleContent2": "Kung walang post sa loob ng 3〜7 araw, awtomatiko kang magpapahinga (aalis), ngunit maaari kang muling sumali sa parehong grupo anumang oras.",
         "page4Title": "Doktrina at mga Tipan 50:22",
         "page4Quote": "\"Samakatwid, siya na nangangaral at siya na nakatatanggap ay nauunawaan ang isa't isa, at sila ay kapwa pinabuti at nagsasaya nang magkasama.\" - Jesucristo",
         "page4Content": "Kung makakaramdam ka ng kagalakan sa pamamagitan ng app na ito gaya ng sinasabi ng banal na kasulatan, ako ay magiging napakasaya. Ito ay kaluguran ng isang developer.",

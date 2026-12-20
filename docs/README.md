@@ -79,7 +79,6 @@ Documenting the *why*, constraints, and trade-offs behind foundational decisions
   - Intelligent multi-language scripture parsing with highlighted deep links to official Church study tools.
 - **[Group Invites & Joining Pipeline](group-invites.md)**
   - Secure invite link generation, expiration handling, and 5-member capacity enforcement.
-- **[Inactivity Detection & Automated Housekeeping](inactivity-and-autokick.md)**
   - Graceful inactivity pruning, automated group ownership succession, and empty circle cleanup.
 - **[URL Metadata & Speaker Extraction](url-metadata-extraction.md)**
   - Safe article title and speaker parsing with SSRF protection and in-memory caching.

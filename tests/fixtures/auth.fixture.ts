@@ -53,7 +53,6 @@ export const test = base.extend<AuthFixtures>({
         language: 'en',
         groupIds: [],
         hasSeenWelcomeStory: true,
-        hasSetKickThreshold: true,
         hasSeenTour: true,
         hasSeenGroupOptionsTour: true,
         hasSeenGroupChatTour: true,

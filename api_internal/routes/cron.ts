@@ -2,33 +2,11 @@ import express, { Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
 import { admin, db, messaging } from '../lib/firebase-admin.js';
 import { StreakReminderEngine, UserReminderData, ReminderType } from '../lib/streak-reminder.js';
-import { InactivityService } from '../services/inactivity-service.js';
-import { calculateMemberStatus, InactivityMemberData, InactivityGroupData } from '../lib/inactivity-utils.js';
 import { t } from '../lib/i18n.js';
-import { AuthenticationError, NotFoundError, sendErrorResponse } from '../lib/errors.js';
+import { AuthenticationError, sendErrorResponse } from '../lib/errors.js';
 import { AiDailyNoteService } from '../services/ai-daily-note-service.js';
 import { MessageService } from '../services/message-service.js';
 import { DEMO_TTL_MS } from '../lib/ttl-utils.js';
-
-interface CronReport {
-    groupId: string;
-    groupName?: string;
-    totalMembers: number;
-    ownerUserId?: string;
-    checkTime: string;
-    members: CronMemberInfo[];
-}
-
-interface CronMemberInfo {
-    memberId: string;
-    isOwner: boolean;
-    threshold: number;
-    status: string;
-    action: string;
-    lastActive?: string;
-    daysSinceActive?: number;
-    reason?: string;
-}
 
 interface NotificationBatchGroup {
     type: Exclude<ReminderType, null>;
@@ -70,92 +48,6 @@ const verifyCronSecret = (req: Request, res: Response, next: NextFunction) => {
     }
     next();
 };
-
-/**
- * Check Inactive Users
- */
-router.post('/check-inactive-users', verifyCronSecret, async (_req: Request, res: Response) => {
-    console.log('[Cron] Starting inactivity check via InactivityService...');
-    try {
-        const stats = await InactivityService.batchCheckInactivity(100, true);
-        res.json({
-            message: 'Inactivity check complete.',
-            stats
-        });
-    } catch (err: unknown) {
-        console.error('Error in inactivity check:', err);
-        sendErrorResponse(res, err, 'Error checking inactivity');
-    }
-});
-
-/**
- * Manual Test Endpoint (Dry Run Report)
- */
-router.get('/test-inactive-check/:groupId', verifyCronSecret, async (req: Request, res: Response) => {
-    const groupId = req.params.groupId as string;
-    try {
-        const groupRef = db.collection('groups').doc(groupId);
-        const groupDoc = await groupRef.get();
-        if (!groupDoc.exists) throw new NotFoundError('Not Found');
-
-        const groupData = groupDoc.data() || {};
-        const members: string[] = groupData.members || [];
-        const ownerUserId = groupData.ownerUserId;
-        const now = new Date();
-        const groupName = groupData.name || '';
-        const report: CronReport = { groupId, groupName, totalMembers: members.length, ownerUserId, checkTime: now.toISOString(), members: [] };
-        
-        const membersSnap = await groupRef.collection('members').get();
-        const processedMemberIds = new Set<string>();
-
-        // Check members in subcollection
-        membersSnap.forEach(memberDoc => {
-            const memberId = memberDoc.id;
-            const memberData = memberDoc.data() as InactivityMemberData;
-            processedMemberIds.add(memberId);
-            
-            const result = calculateMemberStatus(memberId, memberData, groupData as InactivityGroupData, now);
-            
-            const info: CronMemberInfo = { 
-                memberId, 
-                isOwner: memberId === ownerUserId, 
-                threshold: Math.floor(result.thresholdMs / (24 * 60 * 60 * 1000)), 
-                status: '', 
-                action: '',
-                reason: result.reason
-            };
-
-            if (result.status === 'needs_initialization') {
-                info.status = 'Ghost (No activity data)';
-                info.action = 'would initialize joinedAt';
-            } else {
-                info.lastActive = result.lastActiveTime > 0 ? new Date(result.lastActiveTime).toISOString() : undefined;
-                info.daysSinceActive = result.lastActiveTime > 0 ? Math.floor(result.diffMs / (24 * 60 * 60 * 1000)) : undefined;
-                info.status = result.status === 'inactive' ? '⚠️ Inactive' : '✅ Active';
-                info.action = result.status === 'inactive' ? 'would remove' : 'keep';
-            }
-            report.members.push(info);
-        });
-
-        // Check for Ghost members (in array but not in subcollection)
-        for (const memberId of members) {
-            if (!processedMemberIds.has(memberId)) {
-                report.members.push({
-                    memberId,
-                    isOwner: memberId === ownerUserId,
-                    threshold: 0,
-                    status: '👻 GHOST (Missing member document)',
-                    action: 'REMOVE'
-                });
-            }
-        }
-
-        res.json(report);
-    } catch (err: unknown) {
-        console.error('[Cron] Error in test-inactive-check:', err);
-        sendErrorResponse(res, err, 'Error in test inactive check');
-    }
-});
 
 /**
  * Sync User Stats (totalNotes, etc.)

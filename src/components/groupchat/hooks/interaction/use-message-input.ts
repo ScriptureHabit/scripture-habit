@@ -1,7 +1,6 @@
 import { useState, useEffect, useMemo, FormEvent, KeyboardEvent } from 'react';
 import { Message } from '../../../../types/chat';
 import { useChatStore } from '../../../../store/use-chat-store';
-import { DEFAULT_KICK_THRESHOLD } from '../../../../constants';
 
 /**
  * Hook for managing the chat message input state and logic.
@@ -9,7 +8,6 @@ import { DEFAULT_KICK_THRESHOLD } from '../../../../constants';
 export const useMessageInput = (
   t: (key: string, replacements?: Record<string, string | number>) => string,
   tArray: (key: string) => string[],
-  userData: { kickThreshold?: number } | null,
   handleSendMessage: (text: string, replyTo: Message | null) => Promise<boolean>,
   scrollToBottom: () => void
 ) => {
@@ -28,13 +26,11 @@ export const useMessageInput = (
   const inputPlaceholder = useMemo(() => {
     const typeMessageRaw = tArray('groupChat.typeMessage');
     const candidates = Array.isArray(typeMessageRaw) ? [...typeMessageRaw] : [typeMessageRaw];
-    const inactivityThreshold = userData?.kickThreshold || DEFAULT_KICK_THRESHOLD;
-    candidates.push(t('groupChat.placeholderInactivity', { days: inactivityThreshold }));
     candidates.push(t('groupChat.placeholderShare'));
     candidates.push(t('groupChat.placeholderEncourage'));
     if (candidates.length === 0) return '';
     return candidates[Math.floor(randomIdx * candidates.length)];
-  }, [t, tArray, userData?.kickThreshold, randomIdx]);
+  }, [t, tArray, randomIdx]);
 
   const onSendMessage = async (e?: FormEvent) => {
     if (e) e.preventDefault();

@@ -95,5 +95,4 @@ Firestore トランザクション内で定員・所属上限・重複参加の�
 ## 4. 関連ドキュメント
 
 - [少人数グループ（最大5人）とピア・アカウンタビリティの心理学](./ux-small-groups-and-peer-accountability.md)
-- [非アクティブ判定 & 自動整理](./inactivity-and-autokick.md)
 - [グループチャット設計・実装ガイド](./groupchat-construction-guide.md)

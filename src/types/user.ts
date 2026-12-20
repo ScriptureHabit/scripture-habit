@@ -54,8 +54,6 @@ export interface UserData {
 
   
   // Group/Kick features
-  kickThreshold?: number;
-  hasSetKickThreshold?: boolean;
   groupIds?: string[];
   groupId?: string;
   lastRecentGroup?: RecentGroupInfo;

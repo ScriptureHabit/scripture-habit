@@ -648,92 +648,6 @@
     background: rgba(255, 145, 157, 0.1);
 }
 
-.auto-kick-setup-modal {
-    padding: 1.5rem !important;
-    max-width: 320px !important;
-}
-
-.kick-days-options {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-    width: 100%;
-    margin: 1rem 0;
-}
-
-.kick-days-options .modal-btn {
-    padding: 10px 5px !important;
-    font-size: 0.85rem !important;
-    margin: 0 !important;
-}
-
-.kick-days-options .modal-btn:last-child:nth-child(3n-1) {
-    grid-column: span 1;
-}
-
-/* Make 5 items look centered if 3 columns */
-.kick-days-options button:nth-child(4) {
-    grid-column: 2 / 3;
-}
-.kick-days-options button:nth-child(5) {
-    grid-column: 3 / 4;
-}
-/* Actually let's just use flex with wrap for 5 items */
-.kick-days-options {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-}
-
-.kick-days-options .modal-btn {
-    flex: 0 1 calc(33.33% - 8px);
-    min-width: 80px;
-}
-
-.auto-kick-setup-modal h3 {
-    font-size: 1.2rem;
-    margin-bottom: 0.8rem;
-    color: #4a5568;
-}
-
-.auto-kick-setup-modal .guide-intro {
-    font-size: 0.85rem;
-    line-height: 1.4;
-    margin-bottom: 1rem;
-    color: #5e6a7e;
-}
-
-.auto-kick-setup-modal .input-label {
-    color: #5e6a7e;
-    font-size: 0.9rem;
-}
-
-.auto-kick-setup-modal .profile-input {
-    border: 2px solid #e2e8f0 !important;
-    color: #2d3748 !important;
-    background: #f8fafc !important;
-    transition: all 0.2s ease;
-}
-
-.auto-kick-setup-modal .profile-input::placeholder {
-    color: #a0aec0 !important;
-    opacity: 1; /* Ensure opacity is consistent across browsers */
-}
-
-
-.auto-kick-setup-modal .profile-input:focus {
-    border-color: var(--pink) !important;
-    background: white !important;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(255, 145, 157, 0.2);
-}
-
-.auto-kick-setup-modal .modal-btn.outline {
-    border-color: #ffd1d6;
-    color: #ff8e9a;
-}
-
 /* GroupChatMessageListContainer Styles (Consolidated) */
 .message-list-container::-webkit-scrollbar {
     width: 6px;
@@ -1510,42 +1424,6 @@ input:checked+.slider:before {
     animation: slideUp 0.2s ease;
 }
 
-/* Inactivity Policy Banner */
-.inactivity-policy-banner {
-    background: #fff3cd;
-    color: #856404;
-    border: 1px solid #ffeeba;
-    padding: 0.75rem 1rem;
-    padding-right: 2.5rem;
-    border-radius: 0.5rem;
-    margin: 0.5rem 0.5rem 0;
-    font-size: 0.9rem;
-    position: relative;
-    display: flex;
-    align-items: center;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-    animation: fadeIn 0.3s ease;
-    flex-shrink: 0;
-    z-index: 10;
-}
-
-.inactivity-policy-dismiss {
-    position: absolute;
-    right: 0.5rem;
-    top: 50%;
-    transform: translateY(-50%);
-    background: transparent;
-    border: none;
-    color: #856404;
-    cursor: pointer;
-    padding: 0.25rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0.7;
-    transition: opacity 0.2s;
-}
-
 /* Welcome Guide Styles */
 .guide-modal-content {
     max-width: 360px;
@@ -1628,20 +1506,6 @@ input:checked+.slider:before {
 .modal-btn.guide-btn:hover {
     transform: translateY(-2px) scale(1.02);
     box-shadow: 0 6px 20px rgba(255, 145, 157, 0.5);
-}
-
-.inactivity-policy-dismiss:hover {
-    opacity: 1;
-}
-
-@media screen and (max-width: 768px) {
-    .inactivity-policy-banner {
-        /* On mobile, adjust margin to account for fixed header overlay.
-           The banner is a direct child of GroupChat (flex col), so it needs to clear the fixed header.
-           GroupChat padding-top helps, but we add extra margin to be safe. */
-        margin: 2.2rem 0.5rem 0;
-        font-size: 0.8rem;
-    }
 }
 
 .reply-info {

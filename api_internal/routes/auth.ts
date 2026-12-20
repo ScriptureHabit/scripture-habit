@@ -105,8 +105,6 @@ router.post('/initialize-profile', authenticate, verifyAppCheck, async (req: Aut
             preferredCheckInTime: "00:00",
             streakCount: 0,
             totalNotes: 0,
-            kickThreshold: 3,
-            hasSetKickThreshold: (isTestUser || isE2EUser) ? true : false,
             hasSeenWelcomeStory: (isTestUser || isE2EUser) ? true : false,
             hasSeenTour: (isTestUser || isE2EUser) ? true : false,
             hasSeenGroupOptionsTour: (isTestUser || isE2EUser) ? true : false

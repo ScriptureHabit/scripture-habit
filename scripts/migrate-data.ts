@@ -1,4 +1,4 @@
-import { db } from '../api_internal/lib/firebase-admin.js';
+import { admin, db } from '../api_internal/lib/firebase-admin.js';
 import { fileURLToPath } from 'url';
 
 const SCRIPTURE_CATEGORIES = [
@@ -52,12 +52,44 @@ export async function runMigration() {
     console.log('🔄 Starting data migration via CLI...');
     const BATCH_SIZE = 100;
     let messagesMigrated = 0;
+    let inactivityFieldsRemoved = 0;
 
     let groupsQuery = db.collection('groups').limit(BATCH_SIZE);
     let groupsSnapshot = await groupsQuery.get();
 
     while (!groupsSnapshot.empty) {
         for (const groupDoc of groupsSnapshot.docs) {
+            const groupData = groupDoc.data();
+            const groupUpdate: Record<string, unknown> = {};
+            if (groupData.memberKickThresholds !== undefined) {
+                groupUpdate.memberKickThresholds = admin.firestore.FieldValue.delete();
+            }
+            if (groupData.lastInactivityCheckedAt !== undefined) {
+                groupUpdate.lastInactivityCheckedAt = admin.firestore.FieldValue.delete();
+            }
+            if (Object.keys(groupUpdate).length > 0) {
+                await groupDoc.ref.update(groupUpdate);
+                inactivityFieldsRemoved++;
+            }
+
+            const memberSnapshot = await groupDoc.ref.collection('members').get();
+            if (!memberSnapshot.empty) {
+                const memberBatch = db.batch();
+                let memberBatchCount = 0;
+                memberSnapshot.forEach(memberDoc => {
+                    if (memberDoc.data().kickThreshold !== undefined) {
+                        memberBatch.update(memberDoc.ref, {
+                            kickThreshold: admin.firestore.FieldValue.delete()
+                        });
+                        memberBatchCount++;
+                    }
+                });
+                if (memberBatchCount > 0) {
+                    await memberBatch.commit();
+                    inactivityFieldsRemoved += memberBatchCount;
+                }
+            }
+
             const messagesRef = groupDoc.ref.collection('messages');
             
             let messagesQuery = messagesRef.where('isEntry', '==', true).limit(BATCH_SIZE);
@@ -103,6 +135,18 @@ export async function runMigration() {
 
         for (const userDoc of usersSnapshot.docs) {
             const data = userDoc.data();
+            const inactivityUpdate: Record<string, unknown> = {};
+            if (data.kickThreshold !== undefined) {
+                inactivityUpdate.kickThreshold = admin.firestore.FieldValue.delete();
+            }
+            if (data.hasSetKickThreshold !== undefined) {
+                inactivityUpdate.hasSetKickThreshold = admin.firestore.FieldValue.delete();
+            }
+            if (Object.keys(inactivityUpdate).length > 0) {
+                await userDoc.ref.update(inactivityUpdate);
+                inactivityFieldsRemoved++;
+            }
+
             if (data.totalEntries !== undefined && data.totalNotes === undefined) {
                 userBatch.update(userDoc.ref, { totalNotes: data.totalEntries });
                 userBatchCount++;
@@ -156,7 +200,7 @@ export async function runMigration() {
     }
 
     console.log('✅ Data migration complete.');
-    return { messagesMigrated, usersMigrated, notesMigrated };
+    return { messagesMigrated, usersMigrated, notesMigrated, inactivityFieldsRemoved };
 }
 
 // Execute directly if run as main CLI process

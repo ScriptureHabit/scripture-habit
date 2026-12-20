@@ -1,2 +1,2 @@
-export * from './scripture-metadata.js';
+﻿export * from './scripture-metadata.js';
 

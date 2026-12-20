@@ -111,7 +111,6 @@ router.post('/setup-test-group', authenticate, async (req: AuthenticatedRequest,
                 memberJoinedAt: memberJoinedAt,
                 memberLastActive: { [uid]: memberJoinedTime },
                 memberLastReadAt: { [uid]: memberJoinedTime },
-                lastInactivityCheckedAt: now,
                 dailyActivity: { 
                     date: dailyActivityDate, 
                     activeMembers: unityPercentage === 100 ? allMembers : [] 
@@ -128,7 +127,6 @@ router.post('/setup-test-group', authenticate, async (req: AuthenticatedRequest,
                 lastActiveAt: memberJoinedTime,
                 lastReadAt: memberJoinedTime,
                 readMessageCount: 0,
-                kickThreshold: 3
             });
 
             // Additional dummy members
@@ -141,7 +139,6 @@ router.post('/setup-test-group', authenticate, async (req: AuthenticatedRequest,
                     lastActiveAt: memberJoinedTime,
                     lastReadAt: memberJoinedTime,
                     readMessageCount: 0,
-                    kickThreshold: 3
                 });
             });
 
@@ -245,28 +242,5 @@ router.post('/leave-all-groups', authenticate, async (req: AuthenticatedRequest,
     }
 });
 
-/**
- * [TEST ONLY] Reset the hasSetKickThreshold flag for the user.
- */
-router.post('/reset-kick-threshold', authenticate, async (req: AuthenticatedRequest, res: Response) => {
-    try {
-        if (process.env.NODE_ENV === 'production' && process.env.VITE_DEV_MODE !== 'true') {
-            throw new ForbiddenError('Test utilities are disabled in production');
-        }
-
-        const uid = req.user?.uid;
-        if (!uid) throw new AuthenticationError('Unauthorized');
-
-        await db.collection('users').doc(uid).update({
-            hasSetKickThreshold: admin.firestore.FieldValue.delete(),
-            kickThreshold: admin.firestore.FieldValue.delete(),
-            groupIds: [],
-            groupId: ""
-        });
-        return res.status(200).json({ message: 'Kick threshold reset successfully' });
-    } catch (error) {
-        sendErrorResponse(res, error, 'Reset kick threshold failed');
-    }
-});
 
 export default router;

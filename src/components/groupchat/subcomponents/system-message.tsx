@@ -8,7 +8,6 @@ import { useTranslatedNickname } from '../hooks/view/use-translated-nickname';
 interface SystemMessageProps {
   msg: Message;
   t: (key: string, replacements?: Record<string, string | number>) => string;
-  kickThreshold?: number;
 }
 
 const getSystemMessageNicknameInfo = (msg: Message): { rawNickname: string; userId?: string } => {
@@ -24,7 +23,7 @@ const getSystemMessageNicknameInfo = (msg: Message): { rawNickname: string; user
   return { rawNickname: match ? match[1].trim() : '' };
 };
 
-const SystemMessage = ({ msg, t, kickThreshold = DEFAULT_KICK_THRESHOLD }: SystemMessageProps) => {
+const SystemMessage = ({ msg, t }: SystemMessageProps) => {
   const { language } = useChatData();
   const text = msg.text || '';
 
@@ -77,7 +76,7 @@ const SystemMessage = ({ msg, t, kickThreshold = DEFAULT_KICK_THRESHOLD }: Syste
     if (msg.messageType === 'inactivityRemoval' && msg.messageData) {
       return t('groupChat.inactivityRemoval', {
         count: Number(msg.messageData.count || 1),
-        days: kickThreshold
+        days: DEFAULT_KICK_THRESHOLD
       });
     }
 

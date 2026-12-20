@@ -141,7 +141,6 @@ describe('Group Management & Lifecycle Integration', () => {
             await db.collection('groups').doc(groupId).set({
                 id: groupId, name: 'Limited', members: ['owner'], membersCount: 1, maxMembers: 2, isPublic: false,
                 inviteCode,
-                lastInactivityCheckedAt: admin.firestore.Timestamp.now()
             });
             createdGroupIds.push(groupId);
 
@@ -181,7 +180,6 @@ describe('Group Management & Lifecycle Integration', () => {
             await db.collection('groups').doc(gid).set({
                 id: gid, name: 'Unity Group', members: [uid], memberJoinedAt: { [uid]: yesterday },
                 dailyActivity: { date: '', activeMembers: [] },
-                lastInactivityCheckedAt: admin.firestore.Timestamp.now()
             });
             createdGroupIds.push(gid);
 

@@ -17,10 +17,10 @@
                                │   (メインコンテナ)       │
                                └────────────┬────────────┘
                                             │
-        ┌──────────────────┬────────────────┼─────────────────┬──────────────────┐
-        ▼                  ▼                ▼                 ▼                  ▼
-useDashboardSync   useDashboardGroups useHabitPace/Warnings  DashboardLayout      MyNotes
-(ユーザー同期)     (所属グループ同期)  (ペース設定/警告)   (概要・カレンダー) (検索・ノート一覧)
+        ┌──────────────────┬────────────────┼──────────────────┐
+        ▼                  ▼                ▼                  ▼
+useDashboardSync   useDashboardGroups DashboardLayout      MyNotes
+(ユーザー同期)     (所属グループ同期) (概要・カレンダー) (検索・ノート一覧)
                                                                                   │
                                                                                   ▼
                                                                               NoteCard
@@ -30,7 +30,6 @@ useDashboardSync   useDashboardGroups useHabitPace/Warnings  DashboardLayout    
 ### 主な機能
 - **ユーザー情報の同期 (`useDashboardSync`)**: ログイン状態とユーザープロフィールのリアルタイム同期。
 - **学習カレンダー (`StreakCalendar`)**: 当月の学習記録（投稿日）や次回のリマインダー目安を視覚的に表示。
-- **習慣化ペース設定 (`useDashboardHabitPace`)**: 初回利用時に無理のない学習ペース（自動退出までの日数）を設定。
 - **オンボーディングクエスト (`QuestCard`)**: 新規ユーザー向けに「グループ参加」「最初のノート投稿」の達成を案内。
 - **マイノートの検索と分類 (`useMyNotes`)**: 聖典カテゴリ別の絞り込みや検索キーワードによる一覧表示。
 - **週次 AI 振り返りレター (`useRecap`)**: 1週間の学びをもとに Gemini AI がパーソナライズされた振り返りレターを生成。

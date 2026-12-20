@@ -8,63 +8,6 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
-/* 1. SOS Crisis State */
-.time-capsule-card.state-sos {
-  background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
-  border: 1.5px solid #feb2b2;
-  box-shadow: 0 6px 20px rgba(229, 62, 62, 0.15);
-  animation: pulseSos 2s infinite ease-in-out;
-}
-
-@keyframes pulseSos {
-  0% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0.4); }
-  70% { box-shadow: 0 0 0 10px rgba(229, 62, 62, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(229, 62, 62, 0); }
-}
-
-.sos-card-header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  color: #c53030;
-  font-weight: 700;
-  font-size: 0.95rem;
-  margin-bottom: 0.5rem;
-}
-
-.sos-card-message {
-  font-size: 0.95rem;
-  line-height: 1.5;
-  color: #742a2a;
-  font-style: italic;
-  background: rgba(255, 255, 255, 0.7);
-  padding: 0.75rem 1rem;
-  border-radius: 10px;
-  border-left: 3px solid #e53e3e;
-  margin: 0.5rem 0 0.85rem;
-}
-
-.sos-card-action-btn {
-  background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 0.6rem 1.25rem;
-  font-size: 0.875rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  transition: all 0.2s;
-  box-shadow: 0 3px 10px rgba(229, 62, 62, 0.3);
-}
-
-.sos-card-action-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 5px 14px rgba(229, 62, 62, 0.4);
-}
-
 /* 2. Sealed State */
 .time-capsule-card.state-sealed {
   background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
