@@ -4,7 +4,101 @@ import { verifyAppCheck, authenticate, AuthenticatedRequest } from '../lib/middl
 import { ValidationError, sendErrorResponse } from '../lib/errors.js';
 import { redisCache } from '../lib/cache.js';
 import axios from 'axios';
-import * as cheerio from 'cheerio';
+import { parse as parseHtml, type DefaultTreeAdapterTypes } from 'parse5';
+
+type HtmlNode = DefaultTreeAdapterTypes.Node;
+type HtmlElement = DefaultTreeAdapterTypes.Element;
+
+function isElement(node: HtmlNode): node is HtmlElement {
+    return 'tagName' in node;
+}
+
+function getAttr(el: HtmlElement, name: string): string | undefined {
+    const target = name.toLowerCase();
+    return el.attrs.find((attr) => attr.name === target)?.value;
+}
+
+function hasClass(el: HtmlElement, className: string): boolean {
+    const value = getAttr(el, 'class');
+    return value ? value.split(/\s+/).includes(className) : false;
+}
+
+function getText(node: HtmlNode): string {
+    let text = '';
+    const stack: HtmlNode[] = [node];
+    while (stack.length > 0) {
+        const current = stack.pop()!;
+        if (current.nodeName === '#text' && 'value' in current) {
+            text += current.value;
+        } else if ('childNodes' in current) {
+            for (let i = current.childNodes.length - 1; i >= 0; i--) {
+                stack.push(current.childNodes[i]);
+            }
+        }
+    }
+    return text;
+}
+
+function findFirst(root: HtmlNode, predicate: (el: HtmlElement) => boolean): HtmlElement | undefined {
+    const stack: HtmlNode[] = [root];
+    while (stack.length > 0) {
+        const current = stack.pop()!;
+        if (isElement(current) && predicate(current)) {
+            return current;
+        }
+        if ('childNodes' in current) {
+            for (let i = current.childNodes.length - 1; i >= 0; i--) {
+                stack.push(current.childNodes[i]);
+            }
+        }
+    }
+    return undefined;
+}
+
+function getMetaContent(doc: DefaultTreeAdapterTypes.Document, attrName: 'property' | 'name', attrValue: string): string | undefined {
+    const el = findFirst(doc, (node) => node.tagName === 'meta' && getAttr(node, attrName) === attrValue);
+    return el ? getAttr(el, 'content') : undefined;
+}
+
+function getFirstText(root: HtmlNode, predicate: (el: HtmlElement) => boolean): string {
+    const el = findFirst(root, predicate);
+    return el ? getText(el).trim() : '';
+}
+
+function getAllText(root: HtmlNode, predicate: (el: HtmlElement) => boolean): string {
+    let text = '';
+    const stack: HtmlNode[] = [root];
+    while (stack.length > 0) {
+        const current = stack.pop()!;
+        if (isElement(current) && predicate(current)) {
+            text += getText(current);
+            continue;
+        }
+        if ('childNodes' in current) {
+            for (let i = current.childNodes.length - 1; i >= 0; i--) {
+                stack.push(current.childNodes[i]);
+            }
+        }
+    }
+    return text.trim();
+}
+
+function getBylineText(doc: DefaultTreeAdapterTypes.Document, predicate: (el: HtmlElement) => boolean): string {
+    const stack: HtmlNode[] = [doc];
+    while (stack.length > 0) {
+        const current = stack.pop()!;
+        if (isElement(current) && current.tagName === 'div' && hasClass(current, 'byline')) {
+            const match = findFirst(current, predicate);
+            if (match) return getText(match).trim();
+        }
+        if ('childNodes' in current) {
+            for (let i = current.childNodes.length - 1; i >= 0; i--) {
+                stack.push(current.childNodes[i]);
+            }
+        }
+    }
+    return '';
+}
 
 const router = express.Router();
 
@@ -115,14 +209,23 @@ router.get(['/fetch-church-metadata', '/fetch-church-metadata/'], authenticate, 
              throw new Error('No response from church server');
         }
 
-        const $ = cheerio.load(response.data);
-        let title = $('meta[property="og:title"]').attr('content') || $('h1').first().text().trim() || $('title').text().trim();
+        if (typeof response.data !== 'string') {
+            throw new Error('Invalid HTML response from church server');
+        }
+
+        const doc = parseHtml(response.data);
+        let title =
+            getMetaContent(doc, 'property', 'og:title') ||
+            getFirstText(doc, (el) => el.tagName === 'h1') ||
+            getAllText(doc, (el) => el.tagName === 'title');
         if (title && title.includes('|')) title = title.split('|')[0].trim();
 
-        let speaker = $('div.byline p.author-name').first().text().trim() || 
-                      $('p.author-name').first().text().trim() || 
-                      $('a.author-name').first().text().trim() || 
-                      $('div.byline p').first().text().trim() || '';
+        let speaker =
+            getBylineText(doc, (el) => el.tagName === 'p' && hasClass(el, 'author-name')) ||
+            getFirstText(doc, (el) => el.tagName === 'p' && hasClass(el, 'author-name')) ||
+            getFirstText(doc, (el) => el.tagName === 'a' && hasClass(el, 'author-name')) ||
+            getBylineText(doc, (el) => el.tagName === 'p') ||
+            '';
         
         if (speaker) speaker = speaker.replace(/^(By|Par|De|Por)\s+/i, '').trim();
 
@@ -190,13 +293,14 @@ router.get(['/url-preview', '/url-preview/'], authenticate, verifyAppCheck, redi
         });
 
         if (response && response.data && typeof response.data === 'string') {
-            const $ = cheerio.load(response.data);
-            
+            const doc = parseHtml(response.data);
+
             // 1. Title
-            let title = $('meta[property="og:title"]').attr('content') || 
-                        $('meta[name="twitter:title"]').attr('content') ||
-                        $('h1').first().text().trim() ||
-                        $('title').text().trim();
+            let title =
+                getMetaContent(doc, 'property', 'og:title') ||
+                getMetaContent(doc, 'name', 'twitter:title') ||
+                getFirstText(doc, (el) => el.tagName === 'h1') ||
+                getAllText(doc, (el) => el.tagName === 'title');
 
             if (title) {
                 if (title.includes(' | ')) title = title.split(' | ')[0];
@@ -206,8 +310,9 @@ router.get(['/url-preview', '/url-preview/'], authenticate, verifyAppCheck, redi
 
             // 2. Speaker (Church sites)
             if (isChurchUrl) {
-                const speaker = $('div.byline p.author-name').first().text().trim() || 
-                                $('p.author-name').first().text().trim();
+                const speaker =
+                    getBylineText(doc, (el) => el.tagName === 'p' && hasClass(el, 'author-name')) ||
+                    getFirstText(doc, (el) => el.tagName === 'p' && hasClass(el, 'author-name'));
                 if (speaker) {
                     const clean = speaker.replace(/^(By|Par|De|Por)\s+/i, '').trim();
                     if (!previewData.title.includes(clean)) {
@@ -217,16 +322,20 @@ router.get(['/url-preview', '/url-preview/'], authenticate, verifyAppCheck, redi
             }
 
             // 3. Description
-            previewData.description = $('meta[property="og:description"]').attr('content') || 
-                                     $('meta[name="description"]').attr('content') || null;
+            previewData.description =
+                getMetaContent(doc, 'property', 'og:description') ||
+                getMetaContent(doc, 'name', 'description') ||
+                null;
 
             // 4. Image
-            let img = $('meta[property="og:image"]').attr('content') || $('meta[name="twitter:image"]').attr('content');
+            let img =
+                getMetaContent(doc, 'property', 'og:image') ||
+                getMetaContent(doc, 'name', 'twitter:image');
             if (img && !img.startsWith('http')) {
                 try { img = new URL(img! as string, url).href; } catch { /* ignore */ }
             }
             previewData.image = img || null;
-            previewData.siteName = $('meta[property="og:site_name"]').attr('content') || parsedUrl.hostname;
+            previewData.siteName = getMetaContent(doc, 'property', 'og:site_name') || parsedUrl.hostname;
         }
 
         res.json(previewData);

@@ -82,7 +82,7 @@
     "axios-retry": "^4.5.0",
     "caniuse-lite": "^1.0.30001830",
     "canvas-confetti": "^1.9.4",
-    "cheerio": "^1.2.0",
+    "parse5": "^8.1.1",
     "compression": "^1.8.2",
     "cors": "^2.8.6",
     "dataloader": "^2.2.3",
