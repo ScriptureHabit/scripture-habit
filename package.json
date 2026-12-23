@@ -74,7 +74,7 @@
     "@tanstack/react-query": "^5.108.6",
     "@tanstack/react-query-persist-client": "^5.108.6",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/functions": "^3.12.1",
+    "@vercel/functions": "^4.0.0",
     "@vercel/speed-insights": "^2.1.1",
     "agentkeepalive": "^4.6.0",
     "axios": "^1.22.0",
