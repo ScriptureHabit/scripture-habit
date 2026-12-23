@@ -20,7 +20,7 @@
     "express": "^5.2.1",
     "express-rate-limit": "^8.6.2",
     "firebase-admin": "^14.2.0",
-    "helmet": "^8.3.0",
+    "helmet": "^9.0.0",
     "tsx": "^4.19.0",
     "zod": "^4.4.3"
   },
