@@ -15,6 +15,9 @@
     "emulators": "firebase emulators:start --project scripture-habit-auth",
     "server": "npm start --prefix backend",
     "build": "npm run sync:i18n && tsc -b && vite build && npx tsx scripts/localize-meta.ts",
+    "build:android": "npm run sync:i18n && tsc -b && cross-env VITE_API_BASE_URL=https://scripturehabit.app vite build --mode android && npx tsx scripts/localize-meta.ts && npx cap sync android",
+    "android:open": "npx cap open android",
+    "android:run": "npm run build:android && npx cap run android",
     "lint": "eslint .",
     "sync:i18n": "npx tsx scripts/sync-i18n.ts",
     "check:i18n": "npm run sync:i18n && npx tsx api_internal/scripts/check-i18n.ts",
@@ -58,6 +61,8 @@
     "setup:ttl": "npx tsx scripts/setup-ttl.ts"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
     "@fontsource/inter": "^5.3.1",
     "@fontsource/outfit": "^5.3.1",
     "@iconscout/react-unicons": "^2.2.5",
@@ -105,6 +110,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@capacitor/cli": "^9.2.0",
     "@eslint/js": "^10.0.1",
     "@firebase/rules-unit-testing": "^6.0.0",
     "@playwright/browser-chromium": "^1.65.2",
