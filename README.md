@@ -97,18 +97,6 @@ Scripture Habit is actively deployed and running in production. Currently, an av
 
 ---
 
-### 5. Habit Rules & Preferences
-<p align="center">
-  <img src="./docs/images/en-habit-rule.png" width="230" alt="Habit Rules" />
-  <img src="./docs/images/en-profile.png" width="230" alt="Profile" />
-  <img src="./docs/images/en-setting.png" width="230" alt="Settings" />
-</p>
-
-- **Personal Habit Rules**: Establish custom study guidelines to keep your daily learning fresh and sustainable.
-- **Profile & Preferences**: Flexibly customize your avatar, language, and notification preferences at your own pace.
-
----
-
 ## Security & Quality Assurance
 
 - **Security Measures**: Thorough validation with Firebase AppCheck and Zod ensures secure and trustworthy communication (see [Security Policy](SECURITY.md)).
