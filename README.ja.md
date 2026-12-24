@@ -97,18 +97,6 @@
 
 ---
 
-### 5. 習慣化ルールと設定
-<p align="center">
-  <img src="./docs/images/habit-rule.png" width="230" alt="習慣化ルール" />
-  <img src="./docs/images/profile.png" width="230" alt="プロフィール" />
-  <img src="./docs/images/setting.png" width="230" alt="設定画面" />
-</p>
-
-- **マイ習慣ルール**: 日々の学びが単調にならぬよう、ご自身に合った心地よい学習ルールを設定できます。
-- **プロフィール設定**: アバターや言語、通知の受け取り方など、ご自身のペースに合わせて柔軟に調整できます。
-
----
-
 ## セキュリティと品質の検証
 
 - **セキュリティの確保**: Firebase AppCheck と Zod による入念な検証により、安全な通信を保ちます（詳細は [セキュリティポリシー](SECURITY.md) をご覧ください）。
