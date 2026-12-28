@@ -48,6 +48,29 @@ describe('API App Configuration Integration', () => {
         expect(res.headers.get('access-control-allow-origin')).toBe('https://scripturehabit.app');
     });
 
+    it('should allow Capacitor Android origin (https://localhost) in production', async () => {
+        const originalEnv = process.env.NODE_ENV;
+        process.env.NODE_ENV = 'production';
+        try {
+            const res = await fetch(`${setup.baseUrl}/api/health`, {
+                headers: {
+                    'Origin': 'https://localhost'
+                }
+            });
+            expect(res.status).toBe(200);
+            expect(res.headers.get('access-control-allow-origin')).toBe('https://localhost');
+
+            const devOriginRes = await fetch(`${setup.baseUrl}/api/health`, {
+                headers: {
+                    'Origin': 'http://localhost:3000'
+                }
+            });
+            expect(devOriginRes.headers.get('access-control-allow-origin')).toBeNull();
+        } finally {
+            process.env.NODE_ENV = originalEnv;
+        }
+    });
+
     it('should allow localhost CORS in dev', async () => {
         const originalEnv = process.env.NODE_ENV;
         process.env.NODE_ENV = 'development';

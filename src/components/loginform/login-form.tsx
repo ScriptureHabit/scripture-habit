@@ -1,5 +1,6 @@
 
 import './login-form.css';
+import { Capacitor } from '@capacitor/core';
 import Button from '../button/button';
 import Input from '../input/input';
 import { Link } from 'react-router-dom';
@@ -11,6 +12,7 @@ import { useLoginForm } from './hooks/use-login-form';
 
 const LoginForm = () => {
   const { t, language } = useLanguage();
+  const isNativeApp = Capacitor.isNativePlatform();
   const {
     email,
     setEmail,
@@ -64,9 +66,11 @@ const LoginForm = () => {
       <main className='AppGlass'>
         <h2>{t('login.title')}</h2>
 
-        <div className="browser-warning">
-          {t('login.browserWarning')}
-        </div>
+        {!isNativeApp && (
+          <div className="browser-warning">
+            {t('login.browserWarning')}
+          </div>
+        )}
 
         <button
           onClick={() => handleSocialLogin('google')}
@@ -77,14 +81,16 @@ const LoginForm = () => {
           {t('login.googleButton')}
         </button>
 
-        <button
-          onClick={() => handleSocialLogin('github')}
-          className="github-btn"
-          type="button"
-        >
-          <UilGithub size="20" />
-          {t('login.githubButton')}
-        </button>
+        {!isNativeApp && (
+          <button
+            onClick={() => handleSocialLogin('github')}
+            className="github-btn"
+            type="button"
+          >
+            <UilGithub size="20" />
+            {t('login.githubButton')}
+          </button>
+        )}
 
         {isEmulator && import.meta.env.DEV && (
           <button

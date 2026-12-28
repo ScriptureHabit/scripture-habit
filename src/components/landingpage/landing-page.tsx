@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../hooks/use-language';
 import { useAuth } from '../../hooks/use-auth';
@@ -16,6 +17,7 @@ const LandingPage = () => {
     const navigate = useNavigate();
     const [isLangMenuOpen, setIsLangMenuOpen] = useState(false);
     const [isDownloadModalOpen, setIsDownloadModalOpen] = useState(false);
+    const isNativeApp = Capacitor.isNativePlatform();
     const [platform] = useState<'ios' | 'android' | 'desktop'>(() => {
         if (typeof window === 'undefined') return 'desktop';
         const ua = navigator.userAgent;
@@ -128,13 +130,15 @@ const LandingPage = () => {
                         <h1 className="hero-title">{t('landing.hero.title')}</h1>
                         <p className="hero-subtitle">{t('landing.hero.subtitle')}</p>
                         <div className="hero-cta-container">
-                            <Button
-                                className="cta-button primary-cta"
-                                onClick={handleDownloadClick}
-                            >
-                                <LayoutGrid size={20} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
-                                {t('landing.hero.downloadCta')}
-                            </Button>
+                            {!isNativeApp && (
+                                <Button
+                                    className="cta-button primary-cta"
+                                    onClick={handleDownloadClick}
+                                >
+                                    <LayoutGrid size={20} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
+                                    {t('landing.hero.downloadCta')}
+                                </Button>
+                            )}
                             <Button
                                 className="cta-button demo-cta"
                                 onClick={() => navigate(`/${language}/demo`)}
@@ -413,13 +417,15 @@ const LandingPage = () => {
                     </div>
 
                     <div className="hero-cta-container">
-                        <Button
-                            className="cta-button primary-cta"
-                            onClick={handleDownloadClick}
-                        >
-                            <LayoutGrid size={20} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
-                            {t('landing.hero.downloadCta')}
-                        </Button>
+                        {!isNativeApp && (
+                            <Button
+                                className="cta-button primary-cta"
+                                onClick={handleDownloadClick}
+                            >
+                                <LayoutGrid size={20} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
+                                {t('landing.hero.downloadCta')}
+                            </Button>
+                        )}
                         <Button
                             className="cta-button demo-cta"
                             onClick={() => navigate(`/${language}/demo`)}

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { auth, db } from '../../../firebase';
-import { signInWithEmailAndPassword, GoogleAuthProvider, GithubAuthProvider, signInWithPopup, sendEmailVerification, signOut, User, AuthError } from 'firebase/auth';
+import { signInWithEmailAndPassword, sendEmailVerification, signOut, User, AuthError } from 'firebase/auth';
+import { signInWithSocialProvider } from '../../../utils/social-auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useLanguage } from '../../../hooks/use-language';
@@ -22,11 +23,7 @@ export function useLoginForm() {
   const handleSocialLogin = async (providerType: 'google' | 'github') => {
     try {
       console.log('[LoginForm] handleSocialLogin start', { providerType, language, state: location.state });
-      const provider = providerType === 'google'
-        ? new GoogleAuthProvider()
-        : new GithubAuthProvider();
-
-      const result = await signInWithPopup(auth!, provider);
+      const result = await signInWithSocialProvider(auth!, providerType);
       const user = result.user;
 
       console.log('[LoginForm] social login success', { uid: user.uid, email: user.email, emailVerified: user.emailVerified });

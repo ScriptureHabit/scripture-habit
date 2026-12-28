@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Capacitor } from '@capacitor/core';
 import Button from '../button/button';
 import { Link } from 'react-router-dom';
 import Input from '../input/input';
@@ -13,6 +14,7 @@ import { useApiWarmupOnMount } from '../../utils/api-warmup';
 export default function SignupForm() {
   useApiWarmupOnMount();
   const { t, language } = useLanguage();
+  const isNativeApp = Capacitor.isNativePlatform();
   const {
     nickname,
     setNickname,
@@ -64,9 +66,11 @@ export default function SignupForm() {
       <main className='AppGlass Form'>
         <h2>{t('signup.title')}</h2>
 
-        <div className="browser-warning">
-          {t('signup.browserWarning')}
-        </div>
+        {!isNativeApp && (
+          <div className="browser-warning">
+            {t('signup.browserWarning')}
+          </div>
+        )}
 
         <button
           onClick={() => handleSocialSignup('google')}
@@ -76,14 +80,16 @@ export default function SignupForm() {
           <UilGoogle size="20" />
           {t('signup.googleButton')}
         </button>
-        <button
-          onClick={() => handleSocialSignup('github')}
-          className="github-btn"
-          type="button"
-        >
-          <UilGithub size="20" />
-          {t('signup.githubButton')}
-        </button>
+        {!isNativeApp && (
+          <button
+            onClick={() => handleSocialSignup('github')}
+            className="github-btn"
+            type="button"
+          >
+            <UilGithub size="20" />
+            {t('signup.githubButton')}
+          </button>
+        )}
 
         <div className="separator">
           <span>OR</span>

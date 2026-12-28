@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, ChangeEvent } from 'react';
+import { Capacitor } from '@capacitor/core';
 import './profile.css';
 import { useLanguage } from '../../hooks/use-language';
 import { LANGUAGES } from '../../config/languages';
@@ -75,12 +76,13 @@ const Profile = ({ userData, stats }: ProfileProps) => {
     // PWA Install properties
     const [isStandalone] = useState(() => {
         if (typeof window === 'undefined') return false;
-        return !!(window.matchMedia('(display-mode: standalone)').matches || 
-                 (navigator as unknown as { standalone?: boolean }).standalone || 
+        return !!(Capacitor.isNativePlatform() ||
+                 window.matchMedia('(display-mode: standalone)').matches ||
+                 (navigator as unknown as { standalone?: boolean }).standalone ||
                  document.referrer.includes('android-app://'));
     });
     const [platform, setPlatform] = useState<'ios' | 'android' | null>(() => {
-        if (typeof window === 'undefined') return null;
+        if (typeof window === 'undefined' || Capacitor.isNativePlatform()) return null;
         const ua = navigator.userAgent;
         const isIOS = /iPad|iPhone|iPod/.test(ua) ||
             (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -115,6 +117,7 @@ const Profile = ({ userData, stats }: ProfileProps) => {
     }, [stats.daysStudied]);
 
     useEffect(() => {
+        if (Capacitor.isNativePlatform()) return;
         const checkPrompt = () => {
             if (window.deferredPWAPrompt) {
                 setDeferredPrompt(window.deferredPWAPrompt);

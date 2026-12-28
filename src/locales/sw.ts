@@ -920,6 +920,20 @@
         "accept": "Kubali",
         "privacyPolicy": "Sera ya Faragha"
     },
+    "deleteAccountPage": {
+        "title": "Futa Akaunti",
+        "intro": "Unaweza kufuta akaunti yako ya Scripture Habit na data binafsi inayohusiana nayo kabisa wakati wowote kutoka ndani ya programu au kupitia wavuti.",
+        "howToTitle": "Jinsi ya kufuta akaunti yako",
+        "howToSteps": "Ingia kwenye Scripture Habit, fungua ukurasa wa Wasifu, shuka hadi sehemu ya \"Futa Akaunti\", andika jina lako la utani kuthibitisha, kisha bonyeza kitufe cha kufuta. Ufutaji hufanyika mara moja.",
+        "signInCta": "Ingia ili ufute akaunti",
+        "openProfileCta": "Nenda kwenye Wasifu",
+        "dataDeletedTitle": "Data inayofutwa kabisa",
+        "dataDeletedItems": "Akaunti yako ya Firebase Authentication, taarifa za wasifu, madokezo ya kujifunza, hali za vikundi, barua za tafakari, na picha ya wasifu uliyopakia hufutwa kabisa mara moja bila muda wa ziada wa kuhifadhiwa.",
+        "dataRetainedTitle": "Data inayoweza kuondolewa utambulisho",
+        "dataRetainedItems": "Ujumbe na maoni uliyotuma awali kwenye vikundi vya pamoja huondolewa utambulisho ili kulinda historia ya mazungumzo ya wanachama wengine bila kukutambulisha.",
+        "contactTitle": "Unahitaji msaada?",
+        "contactItems": "Ikiwa huwezi kuingia ili kufuta akaunti yako, tafadhali tuma ombi la kufuta kutoka kwenye barua pepe yako iliyosajiliwa kwenda:"
+    },
     "legalDisclosure": {
         "title": "Sheria ya Miamala ya Kibiashara",
         "provider": "Mtoa Huduma",

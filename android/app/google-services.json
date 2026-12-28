@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "346318604907",
+    "project_id": "scripture-habit-auth",
+    "storage_bucket": "scripture-habit-auth.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:346318604907:android:3dc4868cf2acf740b7bf2e",
+        "android_client_info": {
+          "package_name": "com.scripturehabit.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "346318604907-7su40hveemp8e6vi0b9hnqrhvvtpsb9j.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAWDoIF6fe9_drJLHMMSQTsyxckhGhEj8Q"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "346318604907-7su40hveemp8e6vi0b9hnqrhvvtpsb9j.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

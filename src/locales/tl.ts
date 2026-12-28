@@ -920,6 +920,20 @@
         "accept": "Tanggapin",
         "privacyPolicy": "Patakaran sa Privacy"
     },
+    "deleteAccountPage": {
+        "title": "Tanggalin ang Account",
+        "intro": "Maaari mong permanenteng tanggalin ang iyong Scripture Habit account at kaugnay na personal na data anumang oras mula sa app o sa web.",
+        "howToTitle": "Paano tanggalin ang iyong account",
+        "howToSteps": "Mag-sign in sa Scripture Habit, buksan ang iyong Profile page, mag-scroll sa seksyong \"Tanggalin ang Account\", i-type ang iyong palayaw upang kumpirmahin, at pindutin ang delete button. Agad itong tatanggalin.",
+        "signInCta": "Mag-sign in upang tanggalin ang account",
+        "openProfileCta": "Pumunta sa Profile",
+        "dataDeletedTitle": "Data na permanenteng tatanggalin",
+        "dataDeletedItems": "Ang iyong Firebase Authentication account, mga detalye ng profile, study notes, group states, reflection letters, at na-upload na profile picture ay agad na permanenteng tatanggalin nang walang karagdagang retention period.",
+        "dataRetainedTitle": "Data na maaaring gawing anonymous",
+        "dataRetainedItems": "Ang mga mensahe at reaksyon na dati mong na-post sa shared groups ay gagawing anonymous upang mapanatili ang kasaysayan ng usapan nang hindi ka nakikilala.",
+        "contactTitle": "Kailangan ng tulong?",
+        "contactItems": "Kung hindi ka makapag-sign in upang tanggalin ang iyong account, mangyaring magpadala ng kahilingan sa pagtanggal mula sa iyong nakarehistrong email sa:"
+    },
     "legalDisclosure": {
         "title": "Batas sa Komersyong Transaksyon",
         "provider": "Tagapagbigay ng Serbisyo",

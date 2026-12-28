@@ -13,20 +13,20 @@ import { initializeAppCheck, ReCaptchaEnterpriseProvider, CustomProvider, AppChe
 
 import { firebaseConfig, isEmulator } from "./config/firebase-config";
 
-// Check for required environment variables
-const requiredVars = [
-  'VITE_FIREBASE_API_KEY',
-  'VITE_FIREBASE_AUTH_DOMAIN',
-  'VITE_FIREBASE_PROJECT_ID',
-  'VITE_FIREBASE_APP_ID'
+// Check for required environment variables (static lookups so Vite does not inline all VITE_* vars)
+const requiredVars: Array<[string, string | undefined]> = [
+  ['VITE_FIREBASE_API_KEY', import.meta.env.VITE_FIREBASE_API_KEY],
+  ['VITE_FIREBASE_AUTH_DOMAIN', import.meta.env.VITE_FIREBASE_AUTH_DOMAIN],
+  ['VITE_FIREBASE_PROJECT_ID', import.meta.env.VITE_FIREBASE_PROJECT_ID],
+  ['VITE_FIREBASE_APP_ID', import.meta.env.VITE_FIREBASE_APP_ID],
 ];
 
-requiredVars.forEach(v => {
-  if (!import.meta.env[v]) {
+requiredVars.forEach(([name, value]) => {
+  if (!value) {
     if (isEmulator) {
-      console.log(`[Firebase] Using fallback for missing variable in emulator mode: ${v}`);
+      console.log(`[Firebase] Using fallback for missing variable in emulator mode: ${name}`);
     } else {
-      console.warn(`[Firebase] Missing environment variable: ${v}`);
+      console.warn(`[Firebase] Missing environment variable: ${name}`);
     }
   }
 });

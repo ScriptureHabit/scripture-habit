@@ -920,6 +920,20 @@
         "accept": "同意",
         "privacyPolicy": "隱私政策"
     },
+    "deleteAccountPage": {
+        "title": "刪除帳號",
+        "intro": "您可以隨時在應用程式內或網頁上永久刪除您的 Scripture Habit 帳號及相關個人資料。",
+        "howToTitle": "如何刪除帳號",
+        "howToSteps": "登入 Scripture Habit，前往「個人資料」頁面，捲動至「刪除帳號」區塊，輸入您的暱稱以確認後按下刪除按鈕。刪除會立即生效。",
+        "signInCta": "登入以刪除帳號",
+        "openProfileCta": "前往個人資料",
+        "dataDeletedTitle": "將永久刪除的資料",
+        "dataDeletedItems": "您的 Firebase Authentication 帳號、個人資料、研讀筆記、群組狀態、反思信件及上傳的個人頭像將立即永久刪除，不會額外保留。",
+        "dataRetainedTitle": "可能進行匿名化處理的資料",
+        "dataRetainedItems": "您先前在共享群組中發佈的訊息與回應將會匿名化，以保留其他成員的對話紀錄且不會識別您的身分。",
+        "contactTitle": "需要協助嗎？",
+        "contactItems": "如果您無法登入以自行刪除帳號，請使用您註冊的電子郵件寄送刪除申請至："
+    },
     "legalDisclosure": {
         "title": "法律披露",
         "provider": "服務提供商",

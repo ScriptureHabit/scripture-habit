@@ -42,6 +42,7 @@ const componentLoaders = {
   PrivacyPolicy: () => import('./components/privacypolicy/privacy-policy'),
   TermsOfService: () => import('./components/termsofservice/terms-of-service'),
   LegalDisclosure: () => import('./components/legaldisclosure/legal-disclosure'),
+  DeleteAccount: () => import('./components/deleteaccount/delete-account'),
   DemoLogin: () => import('./components/demo/demo-login'),
   ToastContainer: () => import('react-toastify').then(m => ({ default: m.ToastContainer })),
 };
@@ -61,6 +62,7 @@ const CookieConsent = lazyWithRetry(componentLoaders.CookieConsent);
 const PrivacyPolicy = lazyWithRetry(componentLoaders.PrivacyPolicy);
 const TermsOfService = lazyWithRetry(componentLoaders.TermsOfService);
 const LegalDisclosure = lazyWithRetry(componentLoaders.LegalDisclosure);
+const DeleteAccount = lazyWithRetry(componentLoaders.DeleteAccount);
 const DemoLogin = lazyWithRetry(componentLoaders.DemoLogin);
 const LazyToastContainer = lazyWithRetry(componentLoaders.ToastContainer);
 
@@ -128,6 +130,7 @@ const isPublicRoute = (urlStr: string) => {
       '/privacy',
       '/terms',
       '/legal',
+      '/delete-account',
       '/join/*', // dynamic public invite link
     ];
 
@@ -496,6 +499,7 @@ const App = () => {
                 <Route path="privacy" element={<PrivacyPolicy />} />
                 <Route path="terms" element={<TermsOfService />} />
                 <Route path="legal" element={<LegalDisclosure />} />
+                <Route path="delete-account" element={<DeleteAccount />} />
                 {/* Catch-all for invalid paths within a language prefix */}
                 <Route path="*" element={<Navigate to="" replace />} />
               </Route>

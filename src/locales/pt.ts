@@ -920,6 +920,20 @@
         "accept": "Aceitar",
         "privacyPolicy": "Política de Privacidade"
     },
+    "deleteAccountPage": {
+        "title": "Excluir conta",
+        "intro": "Você pode excluir permanentemente sua conta do Scripture Habit e os dados pessoais associados a qualquer momento pelo aplicativo ou pela web.",
+        "howToTitle": "Como excluir sua conta",
+        "howToSteps": "Entre no Scripture Habit, abra a página de Perfil, role até a seção \"Excluir conta\", digite seu apelido para confirmar e toque no botão de excluir. A exclusão ocorre imediatamente.",
+        "signInCta": "Entrar para excluir conta",
+        "openProfileCta": "Ir para o Perfil",
+        "dataDeletedTitle": "Dados excluídos permanentemente",
+        "dataDeletedItems": "Sua conta do Firebase Authentication, informações de perfil, anotações de estudo, estados de grupo, cartas de reflexão e foto de perfil enviada são excluídos imediatamente, sem período adicional de retenção.",
+        "dataRetainedTitle": "Dados que podem ser anonimizados",
+        "dataRetainedItems": "Mensagens e reações publicadas anteriormente em grupos compartilhados são anonimizadas para preservar o histórico da conversa sem identificar você.",
+        "contactTitle": "Precisa de ajuda?",
+        "contactItems": "Se não conseguir entrar para excluir sua conta, envie uma solicitação de exclusão a partir do seu e-mail cadastrado para:"
+    },
     "legalDisclosure": {
         "title": "Divulgação Legal",
         "provider": "Prestador de Serviços",

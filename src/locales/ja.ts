@@ -920,6 +920,20 @@
         "accept": "同意する",
         "privacyPolicy": "プライバシーポリシー"
     },
+    "deleteAccountPage": {
+        "title": "アカウント削除",
+        "intro": "Scripture Habit のアカウントおよび関連する個人データは、アプリ内または Web 上からいつでも完全に削除できます。",
+        "howToTitle": "アカウントの削除手順",
+        "howToSteps": "Scripture Habit にログインし、「プロフィール」ページを開き、「アカウントを削除」セクションでニックネームを入力して確認したうえで削除ボタンを押してください。削除は即座に完了します。",
+        "signInCta": "ログインしてアカウントを削除",
+        "openProfileCta": "プロフィールを開く",
+        "dataDeletedTitle": "完全に削除されるデータ",
+        "dataDeletedItems": "Firebase Authentication のアカウント、プロフィール情報、学習ノート、グループ参加状態、振り返りレター、アップロード済みのプロフィール画像は、追加の保持期間なく即座に完全削除されます。",
+        "dataRetainedTitle": "匿名化されて残る場合があるデータ",
+        "dataRetainedItems": "共有グループに過去に投稿したメッセージやリアクションは、他のメンバーの会話履歴を維持するため、個人を特定できない形に匿名化される場合があります。",
+        "contactTitle": "お困りの場合",
+        "contactItems": "ログインできずご自身で削除できない場合は、ご登録のメールアドレスから下記宛先まで削除依頼をお送りください："
+    },
     "legalDisclosure": {
         "title": "特定商取引法に基づく表記",
         "provider": "サービス提供者",

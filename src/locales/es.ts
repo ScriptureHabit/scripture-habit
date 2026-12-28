@@ -920,6 +920,20 @@
         "accept": "Aceptar",
         "privacyPolicy": "Política de Privacidad"
     },
+    "deleteAccountPage": {
+        "title": "Eliminar cuenta",
+        "intro": "Puedes eliminar permanentemente tu cuenta de Scripture Habit y tus datos personales asociados en cualquier momento desde la aplicación o desde la web.",
+        "howToTitle": "Cómo eliminar tu cuenta",
+        "howToSteps": "Inicia sesión en Scripture Habit, abre tu página de Perfil, ve a la sección \"Eliminar cuenta\", escribe tu apodo para confirmar y pulsa el botón de eliminar. La eliminación se realiza de inmediato.",
+        "signInCta": "Iniciar sesión para eliminar la cuenta",
+        "openProfileCta": "Ir al Perfil",
+        "dataDeletedTitle": "Datos que se eliminan permanentemente",
+        "dataDeletedItems": "Tu cuenta de Firebase Authentication, los datos de tu perfil, notas de estudio, estados de grupo, cartas de reflexión y foto de perfil subida se eliminan de inmediato sin periodo de retención adicional.",
+        "dataRetainedTitle": "Datos que pueden anonimizarse",
+        "dataRetainedItems": "Los mensajes y reacciones que publicaste previamente en grupos compartidos se anonimizan para mantener el historial de conversación del resto del grupo sin identificarte.",
+        "contactTitle": "¿Necesitas ayuda?",
+        "contactItems": "Si no puedes iniciar sesión para eliminar tu cuenta, envía una solicitud de eliminación desde tu correo electrónico registrado a:"
+    },
     "legalDisclosure": {
         "title": "Aviso Legal",
         "provider": "Proveedor de Servicios",

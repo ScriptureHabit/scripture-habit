@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Capacitor } from '@capacitor/core';
 import { useLocation } from 'react-router-dom';
 import { X, Share2, PlusSquare, LayoutGrid } from 'lucide-react';
 import { useLanguage } from '../../hooks/use-language';
@@ -27,7 +28,7 @@ const InstallPrompt = () => {
     }, []);
 
     const [platform, setPlatform] = useState<'ios' | 'android' | 'other'>(() => {
-        if (typeof window === 'undefined') return 'other';
+        if (typeof window === 'undefined' || Capacitor.isNativePlatform()) return 'other';
         const ua = navigator.userAgent;
         const isIOS = /iPad|iPhone|iPod/.test(ua) ||
             (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -43,6 +44,7 @@ const InstallPrompt = () => {
 
     // Detect platform and check for deferred prompt
     useEffect(() => {
+        if (Capacitor.isNativePlatform()) return;
         // Check for the event captured globally (in main.tsx)
         const checkPrompt = () => {
             if (window.deferredPWAPrompt) {
@@ -78,7 +80,7 @@ const InstallPrompt = () => {
         const isDashboard = base === '/dashboard';
         const isLandingPage = base === '/' || base === '';
         const isAllowedPage = isDashboard || isLandingPage;
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+        const isStandalone = Capacitor.isNativePlatform() || window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 
         // Check for 7-day cooldown in localStorage
         let hasDismissed = false;

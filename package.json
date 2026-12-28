@@ -15,7 +15,7 @@
     "emulators": "firebase emulators:start --project scripture-habit-auth",
     "server": "npm start --prefix backend",
     "build": "npm run sync:i18n && tsc -b && vite build && npx tsx scripts/localize-meta.ts",
-    "build:android": "npm run sync:i18n && tsc -b && cross-env VITE_API_BASE_URL=https://scripturehabit.app vite build --mode android && npx tsx scripts/localize-meta.ts && npx cap sync android",
+    "build:android": "npm run sync:i18n && tsc -b && cross-env VITE_API_BASE_URL=https://scripturehabit.app VITE_USE_FIREBASE_EMULATOR=false vite build --mode android && npx tsx scripts/localize-meta.ts && npx cap sync android",
     "android:open": "npx cap open android",
     "android:run": "npm run build:android && npx cap run android",
     "lint": "eslint .",
@@ -61,6 +61,7 @@
     "setup:ttl": "npx tsx scripts/setup-ttl.ts"
   },
   "dependencies": {
+    "@capacitor-firebase/authentication": "^9.0.0",
     "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.2.0",
     "@fontsource/inter": "^5.3.2",
@@ -82,7 +83,6 @@
     "axios-retry": "^4.5.0",
     "caniuse-lite": "^1.0.30001835",
     "canvas-confetti": "^1.9.4",
-    "parse5": "^8.1.1",
     "compression": "^1.8.2",
     "cors": "^2.8.6",
     "dataloader": "^2.2.3",
@@ -96,6 +96,7 @@
     "ioredis": "^6.2.0",
     "ipaddr.js": "^2.5.0",
     "lucide-react": "^1.94.0",
+    "parse5": "^8.1.1",
     "rate-limit-redis": "^6.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

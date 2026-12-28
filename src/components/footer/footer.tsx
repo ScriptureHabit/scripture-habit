@@ -22,6 +22,10 @@ const Footer = () => {
                     <span className="footer-link" onClick={() => navigate(`/${language}/legal`)}>
                         {t('legalDisclosure.title')}
                     </span>
+                    <span className="footer-separator">•</span>
+                    <span className="footer-link" onClick={() => navigate(`/${language}/delete-account`)}>
+                        {t('deleteAccountPage.title')}
+                    </span>
                 </div>
                 <div className="footer-copyright">
                     © {new Date().getFullYear()} Scripture Habit

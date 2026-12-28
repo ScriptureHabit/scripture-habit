@@ -920,6 +920,20 @@
         "accept": "Chấp nhận",
         "privacyPolicy": "Chính sách Bảo mật"
     },
+    "deleteAccountPage": {
+        "title": "Xóa tài khoản",
+        "intro": "Bạn có thể xóa vĩnh viễn tài khoản Scripture Habit và dữ liệu cá nhân liên quan bất cứ lúc nào trong ứng dụng hoặc trên web.",
+        "howToTitle": "Cách xóa tài khoản",
+        "howToSteps": "Đăng nhập vào Scripture Habit, mở trang Hồ sơ, cuộn đến mục \"Xóa tài khoản\", nhập biệt danh để xác nhận rồi nhấn nút xóa. Việc xóa có hiệu lực ngay lập tức.",
+        "signInCta": "Đăng nhập để xóa tài khoản",
+        "openProfileCta": "Mở Hồ sơ",
+        "dataDeletedTitle": "Dữ liệu bị xóa vĩnh viễn",
+        "dataDeletedItems": "Tài khoản Firebase Authentication, thông tin hồ sơ, ghi chú học tập, trạng thái nhóm, thư suy ngẫm và ảnh đại diện đã tải lên sẽ bị xóa vĩnh viễn ngay lập tức mà không có thời gian lưu giữ thêm.",
+        "dataRetainedTitle": "Dữ liệu có thể được ẩn danh",
+        "dataRetainedItems": "Tin nhắn và cảm xúc bạn đã đăng trước đó trong các nhóm chung sẽ được ẩn danh để giữ nguyên lịch sử trò chuyện mà không nhận dạng bạn.",
+        "contactTitle": "Cần hỗ trợ?",
+        "contactItems": "Nếu bạn không thể đăng nhập để xóa tài khoản, vui lòng gửi yêu cầu xóa từ email đã đăng ký đến:"
+    },
     "legalDisclosure": {
         "title": "Luật Giao dịch Thương mại",
         "provider": "Nhà cung cấp Dịch vụ",

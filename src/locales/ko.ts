@@ -920,6 +920,20 @@
         "accept": "수락",
         "privacyPolicy": "개인정보 처리방침"
     },
+    "deleteAccountPage": {
+        "title": "계정 삭제",
+        "intro": "앱 또는 웹에서 언제든지 Scripture Habit 계정과 관련 개인 데이터를 영구적으로 삭제할 수 있습니다.",
+        "howToTitle": "계정 삭제 방법",
+        "howToSteps": "Scripture Habit에 로그인한 후 프로필 페이지로 이동하여 \"계정 삭제\" 섹션에서 닉네임을 입력해 확인하고 삭제 버튼을 누르세요. 삭제는 즉시 처리됩니다.",
+        "signInCta": "로그인하여 계정 삭제",
+        "openProfileCta": "프로필로 이동",
+        "dataDeletedTitle": "영구 삭제되는 데이터",
+        "dataDeletedItems": "Firebase Authentication 계정, 프로필 정보, 학습 노트, 그룹 상태, 성찰 편지, 업로드한 프로필 사진은 추가 보관 기간 없이 즉시 영구 삭제됩니다.",
+        "dataRetainedTitle": "익명화될 수 있는 데이터",
+        "dataRetainedItems": "공유 그룹에 이전에 게시한 메시지와 반응은 다른 그룹원의 대화 기록을 유지하기 위해 개인을 식별할 수 없도록 익명화됩니다.",
+        "contactTitle": "도움이 필요하신가요?",
+        "contactItems": "로그인할 수 없어 직접 계정을 삭제할 수 없는 경우, 등록된 이메일 주소로 다음 주소에 삭제를 요청해 주세요:"
+    },
     "legalDisclosure": {
         "title": "상거래법",
         "provider": "서비스 제공자",

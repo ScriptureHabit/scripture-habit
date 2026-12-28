@@ -920,6 +920,20 @@
         "accept": "Accept",
         "privacyPolicy": "Privacy Policy"
     },
+    "deleteAccountPage": {
+        "title": "Delete Account",
+        "intro": "You can permanently delete your Scripture Habit account and associated personal data at any time from inside the app or on the web.",
+        "howToTitle": "How to delete your account",
+        "howToSteps": "Sign in to Scripture Habit, open your Profile page, scroll to the \"Delete Account\" section, type your nickname to confirm, and press the delete button. Deletion takes effect immediately.",
+        "signInCta": "Sign in to delete account",
+        "openProfileCta": "Go to Profile",
+        "dataDeletedTitle": "Data that is permanently deleted",
+        "dataDeletedItems": "Your Firebase Authentication account, profile details, study notes, group states, reflection letters, and uploaded profile picture are permanently deleted immediately with no additional retention period.",
+        "dataRetainedTitle": "Data that may be anonymized",
+        "dataRetainedItems": "Messages and reactions you previously posted in shared groups are anonymized so that other group members can keep their conversation history intact without identifying you.",
+        "contactTitle": "Need help?",
+        "contactItems": "If you cannot sign in to delete your account, please send a deletion request from your registered email address to:"
+    },
     "legalDisclosure": {
         "title": "Legal Disclosure",
         "provider": "Service Provider",

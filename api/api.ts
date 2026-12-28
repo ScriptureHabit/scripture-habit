@@ -117,6 +117,8 @@ app.use((req, _res, next) => {
 const ALLOWED_ORIGINS = [
     'https://scripturehabit.app',
     'https://scripture-habit.vercel.app',
+    // Capacitor Android WebView default origin
+    'https://localhost',
 ];
 
 app.use(cors({
