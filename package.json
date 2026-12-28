@@ -136,7 +136,7 @@
     "eslint": "^10.17.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
-    "fast-check": "^4.11.0",
+    "fast-check": "^5.0.1",
     "firebase-tools": "^15.38.1",
     "globals": "^17.15.0",
     "hono": "^5.0.3",

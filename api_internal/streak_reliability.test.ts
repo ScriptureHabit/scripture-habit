@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { StreakEngine, StreakState } from './lib/streak-engine.js';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 
 describe('StreakEngine Reliability (Timezone & Boundary Tests)', () => {
     
