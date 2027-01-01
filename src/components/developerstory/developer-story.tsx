@@ -5,7 +5,7 @@ import Mascot from '../mascot/mascot';
 import { UserData } from '../../types/user';
 import apiClient from '../../utils/api-client';
 import { auth } from '../../firebase';
-import { GITHUB_REPO_URL, REDDIT_COMMUNITY_URL, ISAIAH_REPO_URL, BOOK_OF_MORMON_REPO_URL } from '../../config';
+import { GITHUB_REPO_URL, REDDIT_COMMUNITY_URL } from '../../config';
 import { 
     UilGithub, 
     UilLightbulbAlt, 
@@ -126,35 +126,7 @@ const DeveloperStory = ({ userData }: DeveloperStoryProps) => {
 
                     <div className="donate-separator"></div>
 
-                    {/* 3. Personal Study Section */}
-                    <div className="isaiah-section">
-                        <h2 className="section-heading">{t('story.personalStudyTitle') || t('story.isaiahTitle')}</h2>
-                        <p className="section-description">{t('story.personalStudyDesc') || t('story.isaiahDesc')}</p>
-                        <div className="isaiah-links">
-                            <a 
-                                href={BOOK_OF_MORMON_REPO_URL} 
-                                target="_blank" 
-                                rel="noopener noreferrer" 
-                                className="mormon-btn"
-                            >
-                                <UilGithub size="20" />
-                                <span>{t('story.bookOfMormonBtn')}</span>
-                            </a>
-                            <a 
-                                href={ISAIAH_REPO_URL} 
-                                target="_blank" 
-                                rel="noopener noreferrer" 
-                                className="isaiah-btn"
-                            >
-                                <UilGithub size="20" />
-                                <span>{t('story.isaiahBtn')}</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div className="donate-separator"></div>
-
-                    {/* 4. Feedback Form Section */}
+                    {/* 3. Feedback Form Section */}
                     <div className="feedback-section">
                         <h2 className="section-heading">{t('story.feedbackTitle')}</h2>
                         <p className="section-description">{t('story.feedbackDesc')}</p>

@@ -89,6 +89,14 @@ export const initialEnTranslations = {
             "desktopInstruction": "Click the install icon in the address bar or select \"Install\" from the browser menu.",
             "close": "Close"
         },
+        "installPrompt": {
+            "title": "Install App",
+            "description": "Install this app on your device for a better experience.",
+            "instruction1": "Tap the Share button",
+            "instruction2": "Select 'Add to Home Screen'",
+            "updateAvailable": "A new version is available.",
+            "updateButton": "Refresh to Update"
+        },
         "openSource": {
             "title": "An Open Source Initiative",
             "subtitle": "Scripture Habit is open-sourced on GitHub so that anyone can use it with complete confidence.",
@@ -98,8 +106,6 @@ export const initialEnTranslations = {
             "card2Desc": "Anyone can contribute to development through feature proposals, bug reports via Issues, or Pull Requests on GitHub.",
             "githubBtn": "View on GitHub",
             "redditBtn": "Reddit Community",
-            "isaiahBtn": "Isaiah Study (Website)",
-            "bookOfMormonBtn": "Book of Mormon Study (Website)",
             "supportBtn": "Support Scripture Habit",
             "sponsorsComingSoon": "Support Scripture Habit"
         },

@@ -718,9 +718,7 @@ section {
 }
 
 .landing-github-btn,
-.landing-reddit-btn,
-.landing-mormon-btn,
-.landing-isaiah-btn {
+.landing-reddit-btn {
     width: 280px;
     max-width: 100%;
     display: inline-flex;
@@ -770,22 +768,6 @@ section {
     text-decoration: none;
 }
 
-.landing-isaiah-btn {
-    background: #FFFFFF;
-    color: #1E293B;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-}
-
-.landing-isaiah-btn:hover {
-    background: #F8FAFC;
-    border-color: #CBD5E1;
-    color: #0F172A;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
-    text-decoration: none;
-}
-
 @media (max-width: 768px) {
     .landing-opensource-section {
         padding: 40px 16px 60px 16px;
@@ -812,15 +794,13 @@ section {
     }
 
     .landing-github-btn,
-    .landing-reddit-btn,
-    .landing-mormon-btn,
-    .landing-isaiah-btn {
+    .landing-reddit-btn {
         width: 100%;
         max-width: 320px;
     }
 }
 
-/* Developer Story & Personal Study Section */
+/* Developer Story Section */
 .landing-developer-section {
     padding: 20px 24px 80px 24px;
     max-width: 960px;
@@ -911,8 +891,7 @@ section {
     margin: 0;
 }
 
-.landing-story-content,
-.landing-isaiah-content {
+.landing-story-content {
     margin-bottom: 1rem;
 }
 
@@ -929,55 +908,6 @@ section {
     color: #334155;
     white-space: pre-wrap;
     margin: 0;
-}
-
-.landing-developer-divider {
-    height: 1px;
-    background: #E2E8F0;
-    margin: 2.25rem 0;
-    width: 100%;
-}
-
-.landing-isaiah-cta {
-    margin-top: 1.5rem;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
-}
-
-.landing-developer-card .landing-mormon-btn {
-    background: #0F172A;
-    color: #FFFFFF;
-    border: 1px solid #0F172A;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
-}
-
-.landing-developer-card .landing-mormon-btn:hover {
-    background: #1E293B;
-    border-color: #1E293B;
-    color: #FFFFFF;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
-    text-decoration: none;
-}
-
-.landing-developer-card .landing-isaiah-btn {
-    background: #FFFFFF;
-    color: #0F172A;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
-}
-
-.landing-developer-card .landing-isaiah-btn:hover {
-    background: #F8FAFC;
-    border-color: #CBD5E1;
-    color: #0F172A;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.1);
-    text-decoration: none;
 }
 
 @media (max-width: 768px) {
@@ -1006,11 +936,6 @@ section {
         align-items: center;
     }
 
-    .landing-developer-card .landing-mormon-btn,
-    .landing-developer-card .landing-isaiah-btn {
-        width: 100%;
-        max-width: 100%;
-    }
 }
 
 /* Final CTA */
